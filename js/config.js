@@ -85,6 +85,17 @@ Nafy.Config = {
             bestFor: ['backup'],
             getMovieUrl: (id) => `https://embed.su/embed/movie/${id}`,
             getTvUrl: (id, imdbId, s, e) => `https://embed.su/embed/tv/${id}/${s}/${e}`
+        },
+        moviez: {
+            id: 'moviez',
+            name: 'Serveur 7 (Moviez)',
+            badge: 'Secours VF',
+            icon: 'fa-circle-play',
+            specialty: 'Anime & Films VF',
+            tag: 'Secours Moviez',
+            bestFor: ['backup'],
+            getMovieUrl: (id) => `https://api.moviez.ac/${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://api.moviez.ac/serie/${id}/${s}/${e}`
         }
     },
 
