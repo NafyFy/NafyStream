@@ -42,16 +42,16 @@ Nafy.Player = {
         if (isAnime) {
             if (preferredAudio === 'vf') {
                 return {
-                    serverId: 'moviez',
-                    title: 'Serveur 1 (Moviez)',
-                    reason: 'Le plus fluide et réactif pour les Animés en VF avec doublage français intégral.',
+                    serverId: 'frembed',
+                    title: 'Serveur 1 (Frembed VF/VOST)',
+                    reason: 'Le plus fluide pour les Animés avec doublage en français intégral.',
                     badge: '⭐ Recommandé Anime VF'
                 };
             } else {
                 return {
-                    serverId: 'frembed',
-                    title: 'Serveur 2 (Frembed)',
-                    reason: 'Le plus stable pour les Animés en VOSTFR avec voix japonaises et sous-titres FR synchronisés.',
+                    serverId: 'multiembed',
+                    title: 'Serveur 4 (MultiEmbed)',
+                    reason: 'Idéal pour les Animés en VOSTFR avec voix japonaises et sous-titres FR.',
                     badge: '⭐ Recommandé Anime VOSTFR'
                 };
             }
@@ -61,14 +61,14 @@ Nafy.Player = {
             if (preferredAudio === 'vf') {
                 return {
                     serverId: 'frembed',
-                    title: 'Serveur 2 (Frembed)',
+                    title: 'Serveur 1 (Frembed VF/VOST)',
                     reason: 'Le meilleur pour les Séries en VF : pistes françaises natives et chargement sans latence.',
                     badge: '⭐ Recommandé Séries VF'
                 };
             } else {
                 return {
                     serverId: 'vidlink',
-                    title: 'Serveur 3 (VidLink HD)',
+                    title: 'Serveur 2 (VidLink HD)',
                     reason: 'Le meilleur pour les Séries en VOSTFR : qualité 1080p, enchaînement direct d\'épisodes et sous-titres FR.',
                     badge: '⭐ Recommandé Séries 1080p'
                 };
@@ -79,14 +79,14 @@ Nafy.Player = {
         if (preferredAudio === 'vf') {
             return {
                 serverId: 'frembed',
-                title: 'Serveur 2 (Frembed)',
+                title: 'Serveur 1 (Frembed VF/VOST)',
                 reason: 'Recommandé pour les Films en VF : grande stabilité, audio doublé en français et flux HD.',
                 badge: '⭐ Recommandé Film VF'
             };
         } else {
             return {
                 serverId: 'vidlink',
-                title: 'Serveur 3 (VidLink HD)',
+                title: 'Serveur 2 (VidLink HD)',
                 reason: 'Recommandé pour les Films en VOSTFR : débit 1080p élevé et sous-titres français intégrés.',
                 badge: '⭐ Recommandé Film VOSTFR'
             };

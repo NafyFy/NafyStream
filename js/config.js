@@ -15,40 +15,43 @@ Nafy.Config = {
     TMDB_BACKDROP_BASE: 'https://image.tmdb.org/t/p/original',
     TMDB_STILL_BASE: 'https://image.tmdb.org/t/p/w300',
 
+    // Domaine dynamique pour Frembed (mis à jour automatiquement si le domaine change)
+    FREMBED_DOMAIN: 'frembed.pics',
+
     // SERVEURS DE STREAMING INTÉGRÉS & SPÉCIALISATIONS (VF / VOSTFR / FILMS / SÉRIES / ANIME)
     SERVERS: {
-        moviez: {
-            id: 'moviez',
-            name: 'Serveur 1 (Moviez)',
-            badge: 'VF Rapide',
-            icon: 'fa-circle-play',
-            specialty: 'Anime & Films VF',
-            tag: 'Top Anime & VF',
-            bestFor: ['anime_vf', 'movie_vf'],
-            getMovieUrl: (id, imdbId, lang) => `https://api.moviez.ac/${id}`,
-            getTvUrl: (id, imdbId, s, e, lang) => `https://api.moviez.ac/serie/${id}/${s}/${e}`
-        },
         frembed: {
             id: 'frembed',
-            name: 'Serveur 2 (Frembed)',
+            name: 'Serveur 1 (Frembed VF/VOST)',
             badge: 'HD Stable VF/VOST',
             icon: 'fa-play',
-            specialty: 'Films, Séries & Anime',
-            tag: 'Top Film VF & VOSTFR',
-            bestFor: ['movie_vf', 'movie_vostfr', 'tv_vf', 'anime_vostfr'],
-            getMovieUrl: (id, imdbId, lang) => `https://frembed.bar/embed/movie/${imdbId || id}${lang === 'vostfr' ? '?audio=vostfr' : '?audio=vf'}`,
-            getTvUrl: (id, imdbId, s, e, lang) => `https://frembed.bar/embed/tv/${imdbId || id}/${s}/${e}${lang === 'vostfr' ? '?audio=vostfr' : '?audio=vf'}`
+            specialty: 'Films, Séries & Anime VF',
+            tag: 'Top VF & VOSTFR',
+            bestFor: ['movie_vf', 'movie_vostfr', 'tv_vf', 'anime_vf', 'anime_vostfr'],
+            getMovieUrl: (id) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/film.php?id=${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/serie.php?id=${id}&sa=${s}&epi=${e}`
         },
         vidlink: {
             id: 'vidlink',
-            name: 'Serveur 3 (VidLink HD)',
+            name: 'Serveur 2 (VidLink HD)',
             badge: '1080p Multi-Subs',
             icon: 'fa-bolt',
             specialty: 'Séries & Master 1080p',
             tag: 'Top Séries 1080p',
             bestFor: ['tv_vostfr', 'tv_vf', 'movie_vostfr'],
-            getMovieUrl: (id, imdbId, lang) => `https://vidlink.pro/movie/${id}?sub=fr`,
-            getTvUrl: (id, imdbId, s, e, lang) => `https://vidlink.pro/tv/${id}/${s}/${e}?sub=fr`
+            getMovieUrl: (id) => `https://vidlink.pro/movie/${id}?sub=fr`,
+            getTvUrl: (id, imdbId, s, e) => `https://vidlink.pro/tv/${id}/${s}/${e}?sub=fr`
+        },
+        vidsrc: {
+            id: 'vidsrc',
+            name: 'Serveur 3 (VidSrc VIP)',
+            badge: 'Lecteur VIP',
+            icon: 'fa-crown',
+            specialty: 'Flux International & 4K',
+            tag: 'Ultra Fiable',
+            bestFor: ['backup', 'movie_vostfr'],
+            getMovieUrl: (id) => `https://vidsrc.to/embed/movie/${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://vidsrc.to/embed/tv/${id}/${s}/${e}`
         },
         multiembed: {
             id: 'multiembed',
@@ -58,30 +61,30 @@ Nafy.Config = {
             specialty: 'Anime VOSTFR & Voix Jap',
             tag: 'Top Anime VOSTFR',
             bestFor: ['anime_vostfr', 'movie_vostfr'],
-            getMovieUrl: (id, imdbId, lang) => `https://multiembed.mov/?video_id=${id}&tmdb=1&sub=fr`,
-            getTvUrl: (id, imdbId, s, e, lang) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}&sub=fr`
+            getMovieUrl: (id) => `https://multiembed.mov/?video_id=${id}&tmdb=1&sub=fr`,
+            getTvUrl: (id, imdbId, s, e) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}&sub=fr`
+        },
+        twoembed: {
+            id: 'twoembed',
+            name: 'Serveur 5 (2Embed)',
+            badge: 'Secours Rapide',
+            icon: 'fa-film',
+            specialty: 'Secours Universel',
+            tag: 'Secours HD',
+            bestFor: ['backup'],
+            getMovieUrl: (id) => `https://www.2embed.cc/embed/${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}`
         },
         embedsu: {
             id: 'embedsu',
-            name: 'Serveur 5 (Embed.su)',
+            name: 'Serveur 6 (Embed.su)',
             badge: 'Ultra Rapide',
-            icon: 'fa-film',
+            icon: 'fa-circle-play',
             specialty: 'Secours Rapide',
-            tag: 'Secours HD',
+            tag: 'Secours VIP',
             bestFor: ['backup'],
             getMovieUrl: (id) => `https://embed.su/embed/movie/${id}`,
             getTvUrl: (id, imdbId, s, e) => `https://embed.su/embed/tv/${id}/${s}/${e}`
-        },
-        vidsrc: {
-            id: 'vidsrc',
-            name: 'Serveur 6 (Vidsrc VIP)',
-            badge: 'Lecteur VIP',
-            icon: 'fa-crown',
-            specialty: 'Flux International',
-            tag: 'Secours VIP',
-            bestFor: ['backup'],
-            getMovieUrl: (id) => `https://vidsrc.me/embed/movie?tmdb=${id}`,
-            getTvUrl: (id, imdbId, s, e) => `https://vidsrc.me/embed/tv?tmdb=${id}&season=${s}&episode=${e}`
         }
     },
 
@@ -159,3 +162,15 @@ Nafy.Config = {
         { id: 2980, name: 'S.O.S. Fantômes (Ghostbusters)', category: 'animation', icon: 'fa-ghost', backdrop: 'https://image.tmdb.org/t/p/w780/guigdRPHN65fsgZHmvVvBOyiArf.jpg', count: 4 }
     ]
 };
+
+// Mise à jour automatique du domaine actif de Frembed
+if (typeof fetch === 'function') {
+    fetch('https://frembed.shop/api/domain')
+        .then(r => r.json())
+        .then(d => {
+            if (d && d.domain) {
+                Nafy.Config.FREMBED_DOMAIN = d.domain;
+            }
+        })
+        .catch(() => {});
+}
