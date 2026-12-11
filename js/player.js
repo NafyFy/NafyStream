@@ -489,6 +489,7 @@ Nafy.Player = {
                     frameborder="0" 
                     allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
                     referrerpolicy="origin" 
+                    ${srv.sandbox ? `sandbox="${srv.sandbox}"` : ''}
                     allowfullscreen>
                 </iframe>
             `;

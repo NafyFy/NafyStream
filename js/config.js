@@ -29,6 +29,8 @@ Nafy.Config = {
         moviez: {
             id: 'moviez',
             name: 'Serveur 2 (Moviez)',
+            // Son lecteur ouvre des pubs au premier clic : on interdit les fenêtres et les redirections
+            sandbox: 'allow-scripts allow-same-origin allow-forms allow-presentation',
             getMovieUrl: (id) => `https://api.moviez.ac/${id}`,
             getTvUrl: (id, imdbId, s, e) => `https://api.moviez.ac/serie/${id}/${s}/${e}`
         },
