@@ -103,7 +103,7 @@ Nafy.UI = {
         const isTv = item.media_type === 'tv';
         const subtitle = isTv ? `Saison ${item.season || 1} • Épisode ${item.episode || 1}` : 'Reprendre la lecture';
         const bgUrl = item.backdrop_path 
-            ? `${Nafy.Config.TMDB_BACKDROP_BASE}${item.backdrop_path}` 
+            ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}` 
             : (item.poster_path ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}` : '');
 
         card.innerHTML = `
@@ -133,14 +133,14 @@ Nafy.UI = {
         card.dataset.category = saga.category || 'all';
         card.dataset.name = (saga.name || '').toLowerCase();
         
-        const countLabel = saga.count > 1 ? `${saga.count} films` : `${saga.count} film`;
+        const category = this.SAGA_CATEGORIES[saga.category] || '';
         
         card.innerHTML = `
             <span class="saga-backdrop" style="background-image: url('${saga.backdrop}');"></span>
             <span class="saga-overlay"></span>
             <span class="saga-content">
                 <span class="saga-meta-row">
-                    <span class="saga-pill-tag"><i class="fa-solid ${saga.icon}" aria-hidden="true"></i> ${countLabel}</span>
+                    <span class="saga-pill-tag"><i class="fa-solid ${saga.icon}" aria-hidden="true"></i> ${category}</span>
                 </span>
                 <span class="saga-name">${this.escapeHtml(saga.name)}</span>
             </span>
@@ -438,6 +438,9 @@ Nafy.UI = {
             </div>
         `;
     },
+
+    // Mêmes noms que les filtres de la page Sagas
+    SAGA_CATEGORIES: { action: 'Action & Vitesse', scifi: 'Sci-Fi & Espace', superhero: 'Super-Héros', adventure: 'Aventure & Fantasy', horror: 'Horreur & Frissons', animation: 'Animation' },
 
     // Statuts TMDB (toujours en anglais)
     STATUS_FR: {

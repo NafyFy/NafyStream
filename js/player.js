@@ -237,9 +237,8 @@ Nafy.Player = {
             
             const posterEl = document.getElementById('playerPosterImg');
             if (posterEl) {
-                posterEl.src = data.poster_path 
-                    ? `${Nafy.Config.TMDB_IMAGE_BASE}${data.poster_path}`
-                    : 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=500&auto=format&fit=crop&q=60';
+                if (data.poster_path) posterEl.src = `${Nafy.Config.TMDB_IMAGE_BASE}${data.poster_path}`;
+                else posterEl.removeAttribute('src');
             }
 
             document.getElementById('playerDetailRating').innerHTML = `<i class="fa-solid fa-star"></i> ${data.vote_average ? data.vote_average.toFixed(1) : '—'}`;

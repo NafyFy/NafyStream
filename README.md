@@ -1,79 +1,68 @@
-# 🎬 Nafy Stream — Plateforme Cinéma & Séries HD
+# Nafy
 
-> Interface web moderne, réactive et performante pour l'exploration et le streaming de films et séries en haute définition, propulsée par les données de The Movie Database (TMDb).
+Le petit coin films, séries et animés de Nafy, pour les copains et la famille.
+Une vieille étagère de DVD dans le salon, version site web.
 
----
+Les fiches (titres, affiches, résumés, acteurs) viennent de [The Movie Database (TMDB)](https://www.themoviedb.org/).
+Le site n'héberge aucune vidéo : le lecteur les va chercher sur des serveurs externes.
 
-## 🌟 Nouvelles Fonctionnalités Majeures
+## Ce qu'on y trouve
 
-### 1. 📺 Lecteur Vidéo Multi-Sources & Contrôles Séries
-* **7 Serveurs de streaming intégrés** :
-  * Serveur 1 : *Frembed* (VF/VOSTFR)
-  * Serveur 2 : *Moviez* (VF)
-  * Serveur 3 : *VidLink HD* (1080p)
-  * Serveur 4 : *VidSrc VIP*
-  * Serveur 5 : *MultiEmbed* (multilingue)
-  * Serveur 6 : *2Embed* (secours)
-  * Serveur 7 : *Embed.su* (secours)
-* **Zapping d'épisodes en un clic** : Boutons *Épisode Précédent* et *Épisode Suivant* intégrés au lecteur.
-* **Guide interactif des épisodes** : Cartes visuelles avec image miniature, titre réel et résumé de chaque épisode.
+- **Ce soir on regarde…** : on choisit un film, une série ou un animé, en VF ou en VOSTFR, et on tire au sort.
+- **Des étagères** : reprendre la lecture, le top 10 du jour (mondial), ce qui tourne cette semaine, les valeurs sûres…
+- **Films, Séries, Animés, Tendances** : catalogues avec tri, année et note minimale.
+- **Sagas** : les grandes franchises, film par film, dans l'ordre de sortie.
+- **Ma Liste** : les titres mis de côté, gardés dans le navigateur.
+- **Le lecteur** : 7 serveurs au choix, VF ou VOSTFR, épisodes et saisons, plein écran.
+  Raccourcis : `F` plein écran, `N` / `P` épisode suivant ou précédent, `S` serveur suivant.
+- **Thèmes** : Violet, Mon Roi (jaune), Bleu nuit, Sapin, Rose, Brique. Pas de mode clair.
+- **Sauvegarde** : export et import de la liste et de l'historique en JSON, pour changer d'appareil.
 
-### 2. 🕒 "Continuer la lecture" (Watch History)
-* Mémorisation automatique des 25 derniers titres visionnés avec saison et épisode en cours.
-* Barre de progression et reprise instantanée depuis la page d'accueil.
+## Serveurs
 
-### 3. 🏆 "Top 10 du jour en France"
-* Section exclusive avec numéros géants stylisés inspirée de l'interface Netflix.
+| | Source |
+|---|---|
+| Serveur 1 | Frembed (VF/VOSTFR) |
+| Serveur 2 | Moviez |
+| Serveur 3 | VidLink |
+| Serveur 4 | VidSrc |
+| Serveur 5 | MultiEmbed |
+| Serveur 6 | 2Embed |
+| Serveur 7 | Embed.su |
 
-### 4. 🏷️ Filtrage Avancé par Plateformes Officielles
-* Filtrez les contenus selon leur disponibilité sur les plateformes légales : **Netflix, Prime Video, Disney+, Canal+, Apple TV+**.
+Si Frembed change d'adresse, il suffit de modifier `FREMBED_DOMAIN` dans `js/config.js`.
 
-### 5. 🎨 Personnalisation des Thèmes & Paramètres
-* **5 Thèmes de couleurs** : Rouge brique, Bleu Cyber, Or Prestige, Violet Néo, Émeraude.
-* **Sauvegarde & Restauration** : Exportez et importez vos favoris et votre historique en fichier JSON pour changer d'appareil sans rien perdre.
+## Lancer le site
 
-### 6. ℹ️ Modale Enrichie
-* 4 Onglets interactifs :
-  1. *Synopsis & Bande-annonce* officielle YouTube
-  2. *Avis des spectateurs* en direct de TMDb
-  3. *Plateformes officielles* de diffusion en France
-  4. *Casting complet*
+Vanilla HTML, CSS et JavaScript : rien à installer, pas de build.
 
----
-
-## 🏛️ Architecture Modulaire Professionnelle
-
-Le projet suit une séparation stricte des responsabilités sans dépendance lourde, compatible à la fois avec un double-clic local (`file:///`) et n'importe quel serveur web :
-
-```text
-SiteStreaming/
-├── index.html                 # Point d'entrée principal HTML5
-├── manifest.json              # Configuration PWA (Installable comme une application)
-├── favicon.png
-├── css/
-│   ├── variables.css          # Design tokens & 5 thèmes de couleurs
-│   ├── base.css               # Reset, typographie, boutons, notifications
-│   ├── components.css         # Header, hero banner, cartes, carrousels, modales
-│   ├── player.css             # Lecteur vidéo cinéma, contrôles séries & serveurs
-│   └── responsive.css         # Adaptations tablettes et mobiles
-└── js/
-    ├── config.js              # Configuration globale, clés TMDb & serveurs
-    ├── storage.js             # Gestionnaire LocalStorage (Favoris, Historique, Thèmes)
-    ├── api.js                 # Client API TMDb avec mise en cache mémoire
-    ├── router.js              # Routeur client SPA (#hash) anti-bug au refresh
-    ├── ui.js                  # Gestionnaire d'interface, modales, toasts & cartes
-    ├── player.js              # Moteur du lecteur vidéo & zapping d'épisodes
-    └── app.js                 # Orchestration principale & cycle de vie
+```bash
+python -m http.server 8765
+# puis ouvrir http://localhost:8765
 ```
 
----
+Un double-clic sur `index.html` marche aussi, mais sans le cache hors ligne (le service worker a besoin d'un serveur).
 
-## 🚀 Utilisation & Déploiement
+## Organisation
 
-* **Lancement direct** : Double-cliquez simplement sur `index.html`.
-* **Serveur local (optionnel)** :
-  ```bash
-  npx serve .
-  # ou
-  python -m http.server 3000
-  ```
+```text
+index.html         page unique (navigation par #adresse)
+manifest.json      installation comme une appli
+sw.js              cache hors ligne ; changer CACHE_NAME à chaque mise à jour
+css/
+  variables.css    couleurs, tailles, espacements et thèmes
+  base.css         typographie, boutons, focus clavier, moins d'animations
+  components.css   en-tête, « Ce soir », étagères, boîtiers DVD, fiches, sagas, pied de page
+  player.css       lecteur, serveurs, épisodes
+  responsive.css   tablette et mobile
+js/
+  config.js        clé TMDB, serveurs, sagas
+  storage.js       liste, historique, réglages (localStorage)
+  api.js           appels TMDB avec petit cache
+  router.js        pages selon l'adresse
+  ui.js            cartes, fiches, toasts, thèmes
+  player.js        lecteur et raccourcis
+  app.js           accueil, catalogues, recherche, sagas
+```
+
+Polices : Fraunces (titres) et Instrument Sans (texte), via Google Fonts.

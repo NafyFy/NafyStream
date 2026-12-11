@@ -101,7 +101,6 @@ button, input, select {
     background: var(--primary);
     color: var(--on-primary);
     border-color: var(--primary);
-    box-shadow: 0 0 14px var(--primary-glow);
 }
 
 .btn-sm {
@@ -235,3 +234,6 @@ button, input, select {
         scroll-behavior: auto !important;
     }
 }
+
+/* Image sans source : on n'affiche pas d'icône cassée */
+img:not([src]) { visibility: hidden; }

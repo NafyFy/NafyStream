@@ -534,9 +534,8 @@ Nafy.App = {
             bioEl.textContent = personData.biography || `Filmographie et œuvres de ${personData.name}.`;
             
             if (photoEl) {
-                photoEl.src = personData.profile_path 
-                    ? `${Nafy.Config.TMDB_IMAGE_BASE}${personData.profile_path}` 
-                    : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60';
+                if (personData.profile_path) photoEl.src = `${Nafy.Config.TMDB_IMAGE_BASE}${personData.profile_path}`;
+                else photoEl.removeAttribute('src');
             }
 
             grid.innerHTML = '';
