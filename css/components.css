@@ -110,6 +110,10 @@
 .search-bar-wrapper:focus-within {
     width: 340px;
 }
+/* Le focus se voit sur le cadre du champ, pas sur le texte (sombre sur sombre) */
+.search-bar-wrapper input:focus-visible { outline: none; }
+.search-bar-wrapper:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+#main-header .nav-container .search-bar-wrapper:focus-within { outline-color: var(--on-primary); }
 
 .search-bar-wrapper .search-icon {
     position: absolute;
