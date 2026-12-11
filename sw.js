@@ -2,7 +2,7 @@
  * NAFY STREAM — SERVICE WORKER PWA (CACHE OFFLINE & ACCÉLÉRATION)
  */
 
-const CACHE_NAME = 'nafy-stream-v2.8';
+const CACHE_NAME = 'nafy-stream-v2.9';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',

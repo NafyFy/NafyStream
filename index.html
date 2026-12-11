@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="red">
+<html lang="fr" data-theme="violet">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -663,11 +663,12 @@
                 <div class="settings-group">
                     <div class="settings-label">Couleur d'accentuation</div>
                     <div class="theme-swatches">
-                        <button class="theme-swatch active" data-theme="red" style="background:#e0533d;" onclick="Nafy.UI.setTheme('red')" title="Rouge brique"></button>
-                        <button class="theme-swatch" data-theme="blue" style="background:#0ea5e9;" onclick="Nafy.UI.setTheme('blue')" title="Bleu Cyber"></button>
-                        <button class="theme-swatch" data-theme="gold" style="background:#eab308;" onclick="Nafy.UI.setTheme('gold')" title="Or Prestige"></button>
-                        <button class="theme-swatch" data-theme="purple" style="background:#8b5cf6;" onclick="Nafy.UI.setTheme('purple')" title="Violet Néo"></button>
-                        <button class="theme-swatch" data-theme="green" style="background:#10b981;" onclick="Nafy.UI.setTheme('green')" title="Émeraude"></button>
+                        <button class="theme-swatch" data-theme="violet" style="background:#a585ff;" onclick="Nafy.UI.setTheme('violet')" title="Violet" aria-label="Thème Violet" aria-pressed="false"></button>
+                        <button class="theme-swatch" data-theme="monroi" style="background:#f2c94c;" onclick="Nafy.UI.setTheme('monroi')" title="Mon Roi" aria-label="Thème Mon Roi" aria-pressed="false"></button>
+                        <button class="theme-swatch" data-theme="bleu" style="background:#7fb2ff;" onclick="Nafy.UI.setTheme('bleu')" title="Bleu nuit" aria-label="Thème Bleu nuit" aria-pressed="false"></button>
+                        <button class="theme-swatch" data-theme="sapin" style="background:#6fcf97;" onclick="Nafy.UI.setTheme('sapin')" title="Sapin" aria-label="Thème Sapin" aria-pressed="false"></button>
+                        <button class="theme-swatch" data-theme="rose" style="background:#ff8fc2;" onclick="Nafy.UI.setTheme('rose')" title="Rose" aria-label="Thème Rose" aria-pressed="false"></button>
+                        <button class="theme-swatch" data-theme="brique" style="background:#e9705c;" onclick="Nafy.UI.setTheme('brique')" title="Brique" aria-label="Thème Brique" aria-pressed="false"></button>
                     </div>
                 </div>
 
@@ -695,7 +696,7 @@
                 <!-- Réinitialisation -->
                 <div class="settings-group">
                     <div class="settings-label">Gestion des données</div>
-                    <button class="btn btn-ghost btn-sm" style="color:#ef4444;" onclick="if(confirm('Effacer tout votre historique de lecture ?')){ Nafy.Storage.clearHistory(); Nafy.App.renderResumeRow(); Nafy.UI.showToast('Historique effacé'); }">
+                    <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="if(confirm('Effacer tout votre historique de lecture ?')){ Nafy.Storage.clearHistory(); Nafy.App.renderResumeRow(); Nafy.UI.showToast('Historique effacé'); }">
                         <i class="fa-solid fa-clock-rotate-left"></i> Vider l'historique de lecture
                     </button>
                 </div>

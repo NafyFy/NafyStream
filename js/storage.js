@@ -235,13 +235,13 @@ Nafy.Storage = {
         try {
             const data = localStorage.getItem(this.KEYS.SETTINGS);
             return data ? JSON.parse(data) : {
-                theme: 'red',
+                theme: 'violet',
                 server: 'frembed',
                 preferredAudio: 'vf',
                 autoplayNext: true
             };
         } catch (e) {
-            return { theme: 'red', server: 'frembed', preferredAudio: 'vf', autoplayNext: true };
+            return { theme: 'violet', server: 'frembed', preferredAudio: 'vf', autoplayNext: true };
         }
     },
 

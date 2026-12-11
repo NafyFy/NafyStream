@@ -37,9 +37,7 @@ Nafy.App = {
 
         // Applique le thème sauvegardé
         const settings = Nafy.Storage.getSettings();
-        if (settings && settings.theme) {
-            document.documentElement.setAttribute('data-theme', settings.theme);
-        }
+        Nafy.UI.applyTheme(settings && settings.theme);
 
         Nafy.Storage.notifyWatchlistChange();
         Nafy.Player.init();

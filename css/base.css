@@ -33,7 +33,7 @@ body {
     background: var(--bg-base);
 }
 ::-webkit-scrollbar-thumb {
-    background: #252836;
+    background: var(--bg-elevated);
     border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -63,7 +63,7 @@ button, input, select {
 
 .btn-primary {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--on-primary);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 .btn-primary:hover {
@@ -72,13 +72,13 @@ button, input, select {
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(244, 237, 228, 0.1);
+    color: var(--text-main);
+    border: 1px solid rgba(244, 237, 228, 0.15);
 }
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(244, 237, 228, 0.18);
+    border-color: rgba(244, 237, 228, 0.3);
 }
 
 .btn-icon {
@@ -86,19 +86,19 @@ button, input, select {
     height: 40px;
     padding: 0;
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(244, 237, 228, 0.06);
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
     font-size: 1rem;
 }
 .btn-icon:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
+    background: rgba(244, 237, 228, 0.14);
+    color: var(--text-main);
 }
 
 .btn-icon.active {
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     border-color: var(--primary);
     box-shadow: 0 0 14px var(--primary-glow);
 }
@@ -114,14 +114,14 @@ button, input, select {
     border: 1px solid var(--border-subtle);
 }
 .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(244, 237, 228, 0.08);
     color: var(--text-main);
 }
 
 /* Badges */
 .badge-count {
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     font-size: 0.75rem;
     padding: 2px 7px;
     border-radius: var(--radius-full);
@@ -130,20 +130,20 @@ button, input, select {
 }
 
 .badge-rating {
-    background: rgba(245, 197, 24, 0.16);
+    background: rgba(242, 201, 76, 0.16);
     color: var(--accent-gold);
     font-size: 0.85rem;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: var(--radius-xs);
-    border: 1px solid rgba(245, 197, 24, 0.35);
+    border: 1px solid rgba(242, 201, 76, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 5px;
 }
 
 .meta-pill {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(244, 237, 228, 0.08);
     color: var(--text-muted);
     font-size: 0.8rem;
     font-weight: 600;
@@ -166,7 +166,7 @@ button, input, select {
     flex: 0 0 190px;
     aspect-ratio: 2 / 3;
     border-radius: var(--radius-md);
-    background: linear-gradient(90deg, #181b26 25%, #222636 50%, #181b26 75%);
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }

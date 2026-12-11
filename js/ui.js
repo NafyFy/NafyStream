@@ -343,7 +343,7 @@ Nafy.UI = {
                     box.className = 'review-item-box';
                     box.style.marginBottom = '14px';
                     box.style.padding = '12px';
-                    box.style.background = 'rgba(255,255,255,0.04)';
+                    box.style.background = 'rgba(244,237,228,0.04)';
                     box.style.borderRadius = '8px';
                     box.innerHTML = `
                         <strong style="color:var(--text-main); font-size:0.9rem;">${this.escapeHtml(r.author)}</strong>
@@ -363,7 +363,7 @@ Nafy.UI = {
                 frProviders.flatrate.forEach(p => {
                     const pill = document.createElement('span');
                     pill.className = 'genre-tag-item';
-                    pill.style.background = 'rgba(255,255,255,0.12)';
+                    pill.style.background = 'rgba(244,237,228,0.12)';
                     pill.innerHTML = `<i class="fa-solid fa-play" style="font-size:0.75rem; margin-right:4px;"></i> ${this.escapeHtml(p.provider_name)}`;
                     provContainer.appendChild(pill);
                 });
@@ -474,17 +474,27 @@ Nafy.UI = {
         `;
     },
 
-    setTheme(themeName) {
-        document.documentElement.setAttribute('data-theme', themeName);
-        const settings = Nafy.Storage.getSettings();
-        settings.theme = themeName;
-        Nafy.Storage.saveSettings(settings);
+    THEMES: { violet: 'Violet', monroi: 'Mon Roi', bleu: 'Bleu nuit', sapin: 'Sapin', rose: 'Rose', brique: 'Brique' },
+    // Anciens noms de thèmes encore enregistrés chez certains
+    LEGACY_THEMES: { red: 'brique', blue: 'bleu', gold: 'monroi', purple: 'violet', green: 'sapin' },
 
+    applyTheme(themeName) {
+        const name = this.THEMES[themeName] ? themeName : (this.LEGACY_THEMES[themeName] || 'violet');
+        document.documentElement.setAttribute('data-theme', name);
         document.querySelectorAll('.theme-swatch').forEach(s => {
-            if (s.dataset.theme === themeName) s.classList.add('active');
-            else s.classList.remove('active');
+            const active = s.dataset.theme === name;
+            s.classList.toggle('active', active);
+            s.setAttribute('aria-pressed', active);
         });
-        this.showToast(`Thème appliqué : ${themeName.toUpperCase()}`, 'fa-palette');
+        return name;
+    },
+
+    setTheme(themeName) {
+        const name = this.applyTheme(themeName);
+        const settings = Nafy.Storage.getSettings();
+        settings.theme = name;
+        Nafy.Storage.saveSettings(settings);
+        this.showToast(`Thème : ${this.THEMES[name]}`, 'fa-palette');
     },
 
     escapeHtml(str) {

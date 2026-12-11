@@ -1,82 +1,116 @@
 /* ========================================================
-   NAFY STREAM — DESIGN SYSTEM & THÈMES (VARIABLES CSS)
+   NAFY — Variables : couleurs, typo, espacements, rayons, ombres
+   Ambiance : l'étagère de DVD du salon, lumière éteinte.
+   Contrastes vérifiés (WCAG AA) sur toutes les surfaces ci-dessous.
    ======================================================== */
 
 :root {
-    /* Palette sombre premium */
-    --bg-base: #0f0e0d;
-    --bg-surface: #171615;
-    --bg-card: #1d1c1a;
-    --bg-card-hover: #262421;
-    --bg-elevated: #2d2b28;
-    --bg-glass: rgba(20, 19, 18, 0.9);
-    --bg-glass-strong: rgba(15, 14, 13, 0.96);
+    /* Le salon */
+    --bg-base: #17121c;          /* fond de page */
+    --bg-surface: #1e1824;       /* panneaux, en-tête, champs */
+    --bg-card: #241d2b;          /* cartes, fenêtres */
+    --bg-card-hover: #2c2434;
+    --bg-elevated: #352c3d;      /* éléments posés sur une carte */
+    --bg-glass: rgba(23, 18, 28, 0.94);        /* en-tête collant (opaque, sans flou) */
+    --bg-glass-strong: rgba(23, 18, 28, 0.97);
 
-    /* Thème actif (Défaut : Rouge Cinéma) */
-    --primary: #e0533d;
-    --primary-hover: #ea6650;
-    --primary-glow: rgba(224, 83, 61, 0.2);
-    --primary-light: rgba(224, 83, 61, 0.14);
+    /* L'étagère */
+    --shelf: #3a2c33;            /* planche */
+    --shelf-edge: #5a4448;       /* chant de la planche, éclairé */
+    --label: #efe2c4;            /* étiquette papier */
+    --label-ink: #2a2027;        /* texte sur étiquette (12:1) */
 
-    /* Accents secondaires */
-    --accent-gold: #f5c518;
-    --accent-gold-glow: rgba(245, 197, 24, 0.35);
-    --accent-blue: #38bdf8;
-    --accent-green: #22c55e;
+    /* Couleur du thème (violet par défaut) */
+    --primary: #a585ff;
+    --primary-hover: #b89cff;
+    --primary-light: rgba(165, 133, 255, 0.16);
+    --primary-glow: rgba(165, 133, 255, 0.22);
+    --on-primary: #17121c;       /* texte sur bouton coloré (6:1 au pire) */
 
-    /* Typographie */
-    --text-main: #f1ede6;
-    --text-muted: #a8a197;
-    --text-dim: #6f6a62;
-    --text-inverse: #0f0e0d;
+    /* Étiquettes de type */
+    --tag-movie: #b9ad9f;
+    --tag-series: #8fe3c6;       /* menthe */
+    --tag-anime: #ffb38a;        /* pêche */
 
-    /* Bordures & Ombres */
-    --border-subtle: rgba(255, 240, 220, 0.07);
-    --border-light: rgba(255, 240, 220, 0.14);
+    /* Accents fixes */
+    --accent-gold: #f2c94c;      /* étoile de note TMDB */
+    --accent-gold-glow: rgba(242, 201, 76, 0.3);
+    --accent-blue: #7fb2ff;
+    --accent-green: #6fcf97;
+    --danger: #ff8a7a;           /* actions destructives (7:1 sur carte) */
+
+    /* Texte */
+    --text-main: #f4ede4;        /* 11:1 au pire */
+    --text-muted: #b9ad9f;       /* 6:1 au pire */
+    --text-dim: #a3978c;         /* 4.6:1 au pire */
+    --text-inverse: #17121c;
+
+    /* Bordures */
+    --border-subtle: rgba(244, 237, 228, 0.07);
+    --border-light: rgba(244, 237, 228, 0.14);
     --border-focus: var(--primary);
-    
-    --radius-xs: 4px;
-    --radius-sm: 8px;
+
+    /* Espacements */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+
+    /* Rayons : boîtiers presque carrés, seules les étiquettes sont en pastille */
+    --radius-xs: 3px;
+    --radius-sm: 6px;
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-full: 9999px;
 
+    /* Typographie (2 familles) */
     --font-display: 'Fraunces', Georgia, serif;
-    --font-main: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    
-    --shadow-card: 0 10px 24px -4px rgba(0, 0, 0, 0.6);
-    --shadow-hover: 0 14px 28px -8px rgba(0, 0, 0, 0.7);
-    --shadow-modal: 0 25px 60px -10px rgba(0, 0, 0, 0.95);
+    --font-main: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-    --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-slow: all 0.4s ease;
+    /* Ombres : un objet posé, pas une lueur */
+    --shadow-card: 0 6px 12px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 12px 20px -6px rgba(0, 0, 0, 0.6);
+    --shadow-modal: 0 24px 50px -10px rgba(0, 0, 0, 0.85);
+
+    --transition: all 0.18s ease;
+    --transition-slow: all 0.3s ease;
 }
 
-/* THÈMES DE COULEURS SÉLECTIONNABLES PAR L'UTILISATEUR */
-[data-theme="blue"] {
-    --primary: #0ea5e9;
-    --primary-hover: #38bdf8;
-    --primary-glow: rgba(14, 165, 233, 0.45);
-    --primary-light: rgba(14, 165, 233, 0.15);
+/* THÈMES (choisis dans les réglages, mémorisés par personne) */
+[data-theme="monroi"] {
+    --primary: #f2c94c;
+    --primary-hover: #f6d672;
+    --primary-light: rgba(242, 201, 76, 0.16);
+    --primary-glow: rgba(242, 201, 76, 0.22);
 }
 
-[data-theme="gold"] {
-    --primary: #eab308;
-    --primary-hover: #facc15;
-    --primary-glow: rgba(234, 179, 8, 0.45);
-    --primary-light: rgba(234, 179, 8, 0.15);
+[data-theme="bleu"] {
+    --primary: #7fb2ff;
+    --primary-hover: #9cc4ff;
+    --primary-light: rgba(127, 178, 255, 0.16);
+    --primary-glow: rgba(127, 178, 255, 0.22);
 }
 
-[data-theme="purple"] {
-    --primary: #8b5cf6;
-    --primary-hover: #a78bfa;
-    --primary-glow: rgba(139, 92, 246, 0.45);
-    --primary-light: rgba(139, 92, 246, 0.15);
+[data-theme="sapin"] {
+    --primary: #6fcf97;
+    --primary-hover: #8ddcad;
+    --primary-light: rgba(111, 207, 151, 0.16);
+    --primary-glow: rgba(111, 207, 151, 0.22);
 }
 
-[data-theme="green"] {
-    --primary: #10b981;
-    --primary-hover: #34d399;
-    --primary-glow: rgba(16, 185, 129, 0.45);
-    --primary-light: rgba(16, 185, 129, 0.15);
+[data-theme="rose"] {
+    --primary: #ff8fc2;
+    --primary-hover: #ffa8d0;
+    --primary-light: rgba(255, 143, 194, 0.16);
+    --primary-glow: rgba(255, 143, 194, 0.22);
+}
+
+[data-theme="brique"] {
+    --primary: #e9705c;
+    --primary-hover: #ef8a78;
+    --primary-light: rgba(233, 112, 92, 0.16);
+    --primary-glow: rgba(233, 112, 92, 0.22);
 }
