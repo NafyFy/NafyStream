@@ -139,7 +139,7 @@ Nafy.Router = {
             }
         });
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: Nafy.UI.scrollBehavior() });
 
         // Affiche la section cible
         const targetEl = document.getElementById(`${sectionId}-section`);

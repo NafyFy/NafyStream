@@ -161,6 +161,12 @@ Nafy.App = {
         document.getElementById('tonightPickOverview').textContent = item.overview || '';
         document.getElementById('tonightPlayBtn').onclick = () => Nafy.Router.navigate(`watch/${mediaType}/${item.id}`);
         document.getElementById('tonightInfoBtn').onclick = () => Nafy.UI.openInfoModal(item.id, mediaType);
+
+        // Rejoue l'arrivée du titre à chaque tirage
+        const pick = document.getElementById('tonightPick');
+        pick.classList.remove('pick-in');
+        void pick.offsetWidth;
+        pick.classList.add('pick-in');
     },
 
     renderResumeRow() {
@@ -225,7 +231,7 @@ Nafy.App = {
         const container = document.getElementById(containerId);
         if (!container) return;
         const scrollAmount = container.clientWidth * 0.75 * direction;
-        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        container.scrollBy({ left: scrollAmount, behavior: Nafy.UI.scrollBehavior() });
     },
 
     // ================= CATALOGUE & FILTRES AVANCÉS =================

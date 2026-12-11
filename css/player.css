@@ -438,7 +438,6 @@
     background: rgba(244, 237, 228, 0.12);
     color: var(--text-main);
     border-color: rgba(244, 237, 228, 0.25);
-    transform: translateY(-1px);
 }
 
 .episode-chip.active {

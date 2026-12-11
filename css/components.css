@@ -261,6 +261,17 @@
 }
 .tonight-poster:not([src]) { visibility: hidden; }
 
+.tonight-pick.pick-in .tonight-pick-body { animation: pickBody 0.35s ease-out; }
+.tonight-pick.pick-in .tonight-poster { animation: pickPoster 0.4s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes pickBody {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes pickPoster {
+    from { opacity: 0; transform: translateY(-14px) rotate(-4deg); }
+    to { opacity: 1; transform: none; }
+}
+
 .tonight-pick-body { min-width: 0; }
 
 .tonight-pick-label {
@@ -318,7 +329,6 @@
 
 .btn-hero-primary:hover {
     background: var(--primary-hover);
-    transform: scale(1.03);
 }
 
 /* ================= CONTINUER LA LECTURE (HISTORIQUE) ================= */
@@ -576,7 +586,6 @@
 .carousel-nav:hover {
     background: var(--primary);
     border-color: var(--primary);
-    transform: translateY(-50%) scale(1.1);
 }
 
 .carousel-nav.prev {
@@ -595,7 +604,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    transition: transform var(--transition);
+    transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 /* On sort le boîtier de l'étagère au survol ou au clavier */
@@ -613,6 +622,11 @@
     border-radius: var(--radius-xs);
     overflow: hidden;
     box-shadow: var(--shadow-card);
+    transition: box-shadow 0.22s ease;
+}
+.media-card:hover .card-poster-wrapper,
+.media-card:has(.card-open:focus-visible) .card-poster-wrapper {
+    box-shadow: 0 16px 22px rgba(0, 0, 0, 0.55);
 }
 /* tranche du boîtier */
 .card-poster-wrapper::before,
@@ -771,7 +785,7 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
-    transition: transform var(--transition);
+    transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .top10-card:hover,
 .top10-card:focus-visible {
@@ -926,8 +940,8 @@
 }
 
 @keyframes modalScale {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
 }
 
 .modal-close-btn {
@@ -950,7 +964,6 @@
 }
 .modal-close-btn:hover {
     background: var(--primary);
-    transform: rotate(90deg);
 }
 
 .modal-banner {
@@ -1420,9 +1433,9 @@
                 box-shadow 0.35s ease;
 }
 .saga-card:hover {
-    transform: translateY(-5px) scale(1.02);
+    transform: translateY(-4px);
     border-color: var(--primary);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 18px var(--primary-glow);
+    box-shadow: var(--shadow-hover);
 }
 .saga-backdrop {
     width: 100%;
@@ -1432,9 +1445,6 @@
     position: absolute;
     inset: 0;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.saga-card:hover .saga-backdrop {
-    transform: scale(1.08);
 }
 .saga-overlay {
     position: absolute;
@@ -1452,9 +1462,6 @@
     right: 48px;
     z-index: 2;
     transition: transform 0.35s ease;
-}
-.saga-card:hover .saga-content {
-    transform: translateY(-2px);
 }
 .saga-meta-row, .saga-name { display: block; }
 .saga-meta-row {
@@ -1679,7 +1686,6 @@
     background: var(--primary);
     color: var(--on-primary);
     border-color: var(--primary);
-    transform: translateY(-2px);
 }
 .cast-role {
     font-size: var(--fs-2xs);

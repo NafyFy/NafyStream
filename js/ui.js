@@ -7,6 +7,10 @@ window.Nafy = window.Nafy || {};
 Nafy.UI = {
     toastTimeout: null,
 
+    scrollBehavior() {
+        return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    },
+
     // ================= NOTIFICATION TOAST =================
     showToast(message, iconClass = 'fa-circle-check') {
         const toast = document.getElementById('toastNotification');
