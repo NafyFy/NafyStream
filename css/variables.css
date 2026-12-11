@@ -66,6 +66,21 @@
     --radius-lg: 12px;
     --radius-full: 9999px;
 
+    /* Échelle typographique (base 16px, rapport ~1.2) */
+    --fs-2xs: 0.75rem;     /* 12px : étiquettes, badges */
+    --fs-xs: 0.8125rem;    /* 13px : métadonnées */
+    --fs-sm: 0.875rem;     /* 14px : texte secondaire, boutons compacts */
+    --fs-base: 1rem;       /* 16px : texte courant */
+    --fs-md: 1.125rem;     /* 18px : intertitres de carte */
+    --fs-lg: 1.375rem;     /* 22px : titres de rangée */
+    --fs-xl: 1.75rem;      /* 28px : titres de bloc */
+    --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);   /* titres de page */
+    --fs-3xl: clamp(2.2rem, 1.5rem + 3vw, 3.4rem);   /* titre du bandeau d'accueil */
+
+    --lh-tight: 1.12;
+    --lh-snug: 1.3;
+    --lh-body: 1.55;
+
     /* Typographie (2 familles) */
     --font-display: 'Fraunces', Georgia, serif;
     --font-main: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

@@ -17,7 +17,8 @@ body {
     font-family: var(--font-main);
     background-color: var(--bg-base);
     color: var(--text-main);
-    line-height: 1.5;
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -52,7 +53,7 @@ button, input, select {
     gap: 8px;
     padding: 10px 20px;
     border-radius: var(--radius-sm);
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     font-weight: 600;
     border: none;
     cursor: pointer;
@@ -89,7 +90,7 @@ button, input, select {
     background: rgba(244, 237, 228, 0.06);
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
-    font-size: 1rem;
+    font-size: var(--fs-base);
 }
 .btn-icon:hover {
     background: rgba(244, 237, 228, 0.14);
@@ -105,7 +106,7 @@ button, input, select {
 
 .btn-sm {
     padding: 6px 14px;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
 }
 
 .btn-ghost {
@@ -122,7 +123,7 @@ button, input, select {
 .badge-count {
     background: var(--primary);
     color: var(--on-primary);
-    font-size: 0.75rem;
+    font-size: var(--fs-2xs);
     padding: 2px 7px;
     border-radius: var(--radius-full);
     font-weight: 700;
@@ -132,7 +133,7 @@ button, input, select {
 .badge-rating {
     background: rgba(242, 201, 76, 0.16);
     color: var(--accent-gold);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     padding: 4px 10px;
     border-radius: var(--radius-xs);
@@ -145,7 +146,7 @@ button, input, select {
 .meta-pill {
     background: rgba(244, 237, 228, 0.08);
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     padding: 4px 10px;
     border-radius: var(--radius-xs);
@@ -205,13 +206,17 @@ button, input, select {
 
 .toast-notification i {
     color: var(--primary);
-    font-size: 1.2rem;
+    font-size: var(--fs-md);
 }
 
-/* Titres : une serif éditoriale plutôt qu'un gros sans-serif en 900 */
-.hero-title, .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title, .player-title-info h2 {
+/* Titres en Fraunces (serif chaleureuse), tout le reste en Instrument Sans */
+.hero-title, .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title,
+.player-title-info h2, .modal-title, .person-info h1, .timeline-title, .saga-name,
+.stat-num, .empty-state h3, .brand-logo {
     font-family: var(--font-display);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -0.01em;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
 }
-.row-title { font-weight: 500; }
+.hero-title { font-weight: 700; }

@@ -21,7 +21,7 @@
     color: var(--text-main);
     padding: 8px 16px;
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
@@ -40,23 +40,24 @@
 }
 
 .player-title-info h2 {
-    font-size: 1.45rem;
+    font-size: var(--fs-xl);
     font-weight: 700;
     color: var(--text-main);
 }
 
 .badge-mini {
-    font-size: 0.75rem;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     background: var(--primary);
     color: var(--on-primary);
     padding: 2px 8px;
     border-radius: 4px;
     text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .meta-year {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     color: var(--text-dim);
 }
 
@@ -91,7 +92,7 @@
     width: 100%;
 }
 .audio-label {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     color: var(--text-secondary);
     display: flex;
@@ -111,7 +112,7 @@
     background: transparent;
     border: none;
     color: var(--text-muted);
-    font-size: 0.84rem;
+    font-size: var(--fs-xs);
     font-weight: 700;
     padding: 7px 16px;
     border-radius: var(--radius-full);
@@ -130,7 +131,7 @@
     box-shadow: 0 2px 10px var(--primary-glow);
 }
 .flag-icon {
-    font-size: 1rem;
+    font-size: var(--fs-base);
 }
 
 /* Suggestion de source vidéo discrète */
@@ -145,7 +146,7 @@
     border: 1px solid rgba(244, 237, 228, 0.08);
     border-radius: var(--radius-sm);
     padding: 10px 14px;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--text-muted);
 }
 .player-audio-hint .hint-dot {
@@ -168,7 +169,7 @@
     width: 100%;
 }
 .server-label {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--text-muted);
     display: flex;
@@ -207,12 +208,12 @@
     box-shadow: 0 4px 14px var(--primary-glow);
 }
 .server-btn-name {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     color: inherit;
 }
 .server-pill-rec {
-    font-size: 0.68rem;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     padding: 2px 7px;
     border-radius: var(--radius-full);
@@ -248,7 +249,7 @@
     color: var(--text-muted);
     padding: 8px 16px;
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
@@ -356,7 +357,7 @@
     border-top: none;
     border-bottom-left-radius: var(--radius-md);
     border-bottom-right-radius: var(--radius-md);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--text-dim);
     line-height: 1.5;
 }
@@ -383,7 +384,7 @@
 }
 
 .season-row label {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     color: var(--text-main);
     display: flex;
@@ -397,7 +398,7 @@
     border: 1px solid var(--border-subtle);
     padding: 8px 14px;
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     cursor: pointer;
     outline: none;
 }
@@ -426,7 +427,7 @@
     color: var(--text-muted);
     padding: 7px 15px;
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
@@ -507,7 +508,7 @@ body.cinema-lights-off .screen-container {
 }
 
 .genre-tag-item {
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     background: rgba(244, 237, 228, 0.06);
     color: var(--text-muted);
     padding: 3px 10px;
@@ -515,7 +516,7 @@ body.cinema-lights-off .screen-container {
 }
 
 .player-overview-text {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 18px;
@@ -528,7 +529,7 @@ body.cinema-lights-off .screen-container {
 }
 
 .cast-chip {
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     color: var(--text-main);
