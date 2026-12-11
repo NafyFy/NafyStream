@@ -10,8 +10,6 @@
     right: 0;
     z-index: 100;
     background: var(--bg-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-subtle);
     transition: var(--transition);
 }
@@ -303,8 +301,8 @@
 }
 
 .btn-hero-primary {
-    background: #ffffff;
-    color: #000000;
+    background: var(--primary);
+    color: var(--on-primary);
     border: none;
     font-weight: 700;
     font-size: var(--fs-base);
@@ -319,52 +317,8 @@
 }
 
 .btn-hero-primary:hover {
-    background: rgba(244, 237, 228, 0.85);
+    background: var(--primary-hover);
     transform: scale(1.03);
-}
-
-.btn-hero-secondary {
-    background: rgba(244, 237, 228, 0.5);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--text-main);
-    border: none;
-    font-weight: 600;
-    font-size: var(--fs-base);
-    padding: 11px 22px;
-    border-radius: var(--radius-sm);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.btn-hero-secondary:hover {
-    background: rgba(244, 237, 228, 0.7);
-    transform: scale(1.03);
-}
-
-.btn-hero-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(36, 29, 43, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(244, 237, 228, 0.2);
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--fs-base);
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.btn-hero-icon:hover {
-    background: rgba(244, 237, 228, 0.15);
-    transform: scale(1.06);
-    border-color: var(--text-main);
 }
 
 /* ================= CONTINUER LA LECTURE (HISTORIQUE) ================= */
@@ -602,7 +556,6 @@
     height: 44px;
     border-radius: var(--radius-full);
     background: rgba(23, 18, 28, 0.85);
-    backdrop-filter: blur(8px);
     border: 1px solid rgba(244, 237, 228, 0.15);
     color: var(--text-main);
     font-size: var(--fs-md);
@@ -710,20 +663,6 @@
 .top10-card:focus-visible .top10-poster-box {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
-}
-
-.card-user-rating-badge {
-    position: absolute;
-    top: 8px;
-    left: 12px;
-    background: rgba(23, 18, 28, 0.9);
-    border: 1px solid rgba(242, 201, 76, 0.4);
-    color: var(--accent-gold);
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 4px;
-    z-index: 2;
 }
 
 .card-bookmark-btn {
@@ -965,7 +904,6 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -1257,60 +1195,6 @@
     color: var(--text-dim);
 }
 
-/* ================= ÉTOILES DE NOTATION PERSONNELLE ================= */
-.star-rating-widget {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(244, 237, 228, 0.05);
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
-    margin-bottom: 14px;
-}
-.star-label {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--text-muted);
-}
-.stars-row {
-    display: flex;
-    gap: 4px;
-}
-.star-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-dim);
-    font-size: var(--fs-base);
-    cursor: pointer;
-    transition: var(--transition);
-    padding: 2px;
-}
-.star-btn:hover, .star-btn.filled {
-    color: var(--accent-gold);
-    transform: scale(1.15);
-}
-.rating-display-text {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--accent-gold);
-    margin-left: 4px;
-}
-
-.card-user-rating-badge {
-    position: absolute;
-    top: 36px;
-    left: 8px;
-    background: rgba(242, 201, 76, 0.9);
-    color: #000;
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: var(--radius-xs);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    z-index: 2;
-}
-
 /* ================= RECHERCHES RÉCENTES ================= */
 .recent-searches-box {
     display: flex;
@@ -1393,9 +1277,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(244, 237, 228, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(23, 18, 28, 0.85);
     border: 1px solid rgba(244, 237, 228, 0.2);
     color: var(--text-primary);
     font-size: var(--fs-2xs);
@@ -1582,9 +1464,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(23, 18, 28, 0.75);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(23, 18, 28, 0.88);
     border: 1px solid rgba(244, 237, 228, 0.15);
     color: var(--text-main);
     font-size: var(--fs-2xs);
@@ -1658,8 +1538,7 @@
 }
 .collection-back-btn {
     margin-bottom: 16px;
-    background: rgba(23, 18, 28, 0.6);
-    backdrop-filter: blur(8px);
+    background: rgba(23, 18, 28, 0.9);
     border: 1px solid var(--border-subtle);
 }
 .collection-meta-tags {
@@ -1683,8 +1562,7 @@
     gap: 6px;
 }
 .collection-badge-ghost {
-    background: rgba(244, 237, 228, 0.1);
-    backdrop-filter: blur(8px);
+    background: rgba(23, 18, 28, 0.85);
     border: 1px solid rgba(244, 237, 228, 0.15);
     color: var(--text-secondary);
     font-size: var(--fs-2xs);
@@ -1733,8 +1611,6 @@
     top: 8px;
     left: 8px;
     background: rgba(23, 18, 28, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(244, 237, 228, 0.16);
     color: var(--text-main);
     font-size: var(--fs-2xs);
@@ -1850,8 +1726,6 @@
     right: 0;
     height: 62px;
     background: rgba(23, 18, 28, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid var(--border-subtle);
     z-index: 999;
     align-items: center;

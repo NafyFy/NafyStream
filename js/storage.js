@@ -18,10 +18,6 @@ Nafy.Storage = {
         return String(item.id) === String(id) && (item.media_type || 'movie') === mediaType;
     },
 
-    ratingKey(id, mediaType) {
-        return `${mediaType}:${id}`;
-    },
-
     // ================= WATCHLIST =================
     getWatchlist() {
         try {
@@ -161,7 +157,7 @@ Nafy.Storage = {
         localStorage.removeItem(this.KEYS.RECENT_SEARCHES);
     },
 
-    // ================= NOTATIONS PERSONNELLES (1-5 ÉTOILES) =================
+    // Anciennes notes (fonction retirée) : gardées seulement pour l'export, pour ne rien perdre
     getRatings() {
         try {
             const data = localStorage.getItem(this.KEYS.RATINGS);
@@ -171,40 +167,10 @@ Nafy.Storage = {
         }
     },
 
-    getRating(id, mediaType = 'movie') {
-        const ratings = this.getRatings();
-        const entry = ratings[this.ratingKey(id, mediaType)]
-            || (ratings[id] && this.isSame(ratings[id], id, mediaType) ? ratings[id] : null); // ancien format (clé = id seul)
-        return entry ? entry.rating : 0;
-    },
-
-    setRating(id, ratingNumber, mediaData = {}, mediaType = 'movie') {
-        const ratings = this.getRatings();
-        if (ratings[id] && this.isSame(ratings[id], id, mediaType)) delete ratings[id]; // migre l'ancien format
-        const key = this.ratingKey(id, mediaType);
-        if (ratingNumber <= 0) {
-            delete ratings[key];
-        } else {
-            ratings[key] = {
-                id,
-                rating: ratingNumber,
-                title: mediaData.title || mediaData.name || 'Titre',
-                poster_path: mediaData.poster_path || '',
-                media_type: mediaType,
-                ratedAt: Date.now()
-            };
-        }
-        try {
-            localStorage.setItem(this.KEYS.RATINGS, JSON.stringify(ratings));
-        } catch (e) {}
-    },
-
     // ================= STATISTIQUES DE VISIONNAGE =================
     getStats() {
         const history = this.getHistory();
         const watchlist = this.getWatchlist();
-        const ratings = this.getRatings();
-
         let moviesCount = 0;
         let episodesCount = 0;
 
@@ -225,8 +191,7 @@ Nafy.Storage = {
             moviesCount,
             episodesCount,
             totalHoursFormatted: hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`,
-            watchlistCount: watchlist.length,
-            ratingsCount: Object.keys(ratings).length
+            watchlistCount: watchlist.length
         };
     },
 

@@ -50,12 +50,10 @@ Nafy.UI = {
         const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
         const type = this.typeOf(item, mediaType);
         const isSaved = Nafy.Storage.isInWatchlist(item.id, mediaType);
-        const userRating = Nafy.Storage.getRating(item.id, mediaType);
 
         card.innerHTML = `
             <div class="card-poster-wrapper">
                 ${this.posterHtml(item, title)}
-                ${userRating > 0 ? `<div class="card-user-rating-badge"><i class="fa-solid fa-star"></i> ${userRating}/5</div>` : ''}
                 <button class="card-bookmark-btn ${isSaved ? 'saved' : ''}" type="button" title="${isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}" aria-label="${isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}" aria-pressed="${isSaved}" onclick="event.stopPropagation(); Nafy.UI.handleCardBookmark(this, ${item.id})">
                     <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark" aria-hidden="true"></i>
                 </button>
@@ -183,39 +181,6 @@ Nafy.UI = {
         this.showToast("Titre retiré de l'historique", 'fa-trash-can');
     },
 
-    // ================= SYSTÈME DE NOTATION PERSONNELLE =================
-    renderStarRating(containerId, mediaId, mediaData, mediaType = 'movie') {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        const currentRating = Nafy.Storage.getRating(mediaId, mediaType);
-
-        container.innerHTML = `
-            <div class="star-rating-widget">
-                <span class="star-label">Votre note :</span>
-                <div class="stars-row" data-id="${mediaId}">
-                    ${[1, 2, 3, 4, 5].map(star => `
-                        <button class="star-btn ${star <= currentRating ? 'filled' : ''}" data-star="${star}" title="${star} étoile(s)">
-                            <i class="fa-solid fa-star"></i>
-                        </button>
-                    `).join('')}
-                </div>
-                <span class="rating-display-text">${currentRating > 0 ? `${currentRating}/5 ★` : 'Non noté'}</span>
-            </div>
-        `;
-
-        const stars = container.querySelectorAll('.star-btn');
-        stars.forEach(btn => {
-            btn.onclick = () => {
-                const starVal = parseInt(btn.dataset.star, 10);
-                const newRating = starVal === currentRating ? 0 : starVal;
-                Nafy.Storage.setRating(mediaId, newRating, mediaData, mediaType);
-                this.renderStarRating(containerId, mediaId, mediaData, mediaType);
-                this.showToast(newRating > 0 ? `Noté ${newRating}/5 étoiles !` : 'Note retirée', 'fa-star');
-            };
-        });
-    },
-
     // ================= RECHERCHES RÉCENTES =================
     renderRecentSearches() {
         const container = document.getElementById('recentSearchesBox');
@@ -302,7 +267,6 @@ Nafy.UI = {
             document.getElementById('modalStatus').textContent = data.status || 'Disponible';
 
             // Notation personnelle dans la modale
-            this.renderStarRating('modalStarRatingBox', id, data, mediaType);
 
             // Genres
             const genresList = document.getElementById('modalGenresList');
@@ -474,10 +438,6 @@ Nafy.UI = {
                 <div class="stat-card">
                     <span class="stat-num">${stats.totalHoursFormatted}</span>
                     <span class="stat-title">Temps estimé</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-num">${stats.ratingsCount}</span>
-                    <span class="stat-title">Titres notés</span>
                 </div>
             </div>
         `;

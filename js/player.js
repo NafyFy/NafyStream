@@ -13,7 +13,6 @@ Nafy.Player = {
     currentServer: 'frembed',
     preferredAudio: 'vf',
     currentDetails: null,
-    isCinemaMode: false,
     shortcutsBound: false,
 
     init() {
@@ -98,8 +97,7 @@ Nafy.Player = {
         Nafy.Storage.setPreferredAudio(lang);
 
         document.querySelectorAll('.audio-tab-btn').forEach(btn => {
-            if (btn.dataset.audio === lang) btn.classList.add('active');
-            else btn.classList.remove('active');
+            Nafy.Player.markActive(btn, btn.dataset.audio === lang);
         });
 
         // Met à jour la recommandation selon la nouvelle langue
@@ -139,6 +137,8 @@ Nafy.Player = {
             const isRec = key === recommendedServerId;
             const btn = document.createElement('button');
             btn.id = `btn-${srv.id}`;
+            btn.type = 'button';
+            btn.setAttribute('aria-pressed', this.currentServer === srv.id);
             btn.className = `server-btn ${this.currentServer === srv.id ? 'active' : ''} ${isRec ? 'is-recommended' : ''}`;
             
             btn.innerHTML = `
@@ -168,10 +168,7 @@ Nafy.Player = {
             if (Nafy.Router.currentRoute === 'player') {
                 const key = e.key.toLowerCase();
 
-                if (key === 'l') {
-                    e.preventDefault();
-                    this.toggleCinemaMode();
-                } else if (key === 'f') {
+                if (key === 'f') {
                     e.preventDefault();
                     this.toggleFullscreen();
                 } else if (key === 'n') {
@@ -188,25 +185,9 @@ Nafy.Player = {
         });
     },
 
-    toggleCinemaMode(forceState = null) {
-        this.isCinemaMode = forceState !== null ? forceState : !this.isCinemaMode;
-        const body = document.body;
-        const btn = document.getElementById('cinemaModeBtn');
-
-        if (this.isCinemaMode) {
-            body.classList.add('cinema-lights-off');
-            if (btn) {
-                btn.classList.add('active');
-                btn.innerHTML = '<i class="fa-solid fa-lightbulb"></i> Allumer les lumières';
-            }
-            Nafy.UI.showToast('Mode Cinéma activé (L pour quitter)', 'fa-moon');
-        } else {
-            body.classList.remove('cinema-lights-off');
-            if (btn) {
-                btn.classList.remove('active');
-                btn.innerHTML = '<i class="fa-regular fa-lightbulb"></i> Mode Cinéma';
-            }
-        }
+    markActive(el, on) {
+        el.classList.toggle('active', on);
+        el.setAttribute('aria-pressed', on);
     },
 
     toggleFullscreen() {
@@ -286,9 +267,6 @@ Nafy.Player = {
                 }
             }
 
-            // Système d'étoiles personnelles sous le lecteur
-            Nafy.UI.renderStarRating('playerStarRatingBox', id, data, mediaType);
-
             // Bouton bookmark
             const bookmarkBtn = document.getElementById('playerBookmarkBtn');
             if (bookmarkBtn) {
@@ -319,8 +297,7 @@ Nafy.Player = {
 
             // Mise à jour de l'état des onglets audio (VF / VOSTFR)
             document.querySelectorAll('.audio-tab-btn').forEach(btn => {
-                if (btn.dataset.audio === this.preferredAudio) btn.classList.add('active');
-                else btn.classList.remove('active');
+                Nafy.Player.markActive(btn, btn.dataset.audio === this.preferredAudio);
             });
 
             // Recommandations similaires
@@ -401,12 +378,13 @@ Nafy.Player = {
 
                 data.episodes.forEach(ep => {
                     const chip = document.createElement('button');
+            chip.type = 'button';
                     chip.className = `episode-chip ${ep.episode_number === this.currentEpisode ? 'active' : ''}`;
+                    chip.setAttribute('aria-pressed', ep.episode_number === this.currentEpisode);
                     chip.textContent = `Ép. ${ep.episode_number}${ep.name ? ' : ' + ep.name : ''}`;
 
                     chip.onclick = () => {
-                        document.querySelectorAll('.episode-chip').forEach(c => c.classList.remove('active'));
-                        chip.classList.add('active');
+                        document.querySelectorAll('.episode-chip').forEach(c => this.markActive(c, c === chip));
                         this.currentEpisode = ep.episode_number;
                         this.syncUrlHash();
                         this.setServer(this.currentServer);
@@ -432,11 +410,12 @@ Nafy.Player = {
 
         for (let i = 1; i <= 24; i++) {
             const chip = document.createElement('button');
+            chip.type = 'button';
             chip.className = `episode-chip ${i === this.currentEpisode ? 'active' : ''}`;
+            chip.setAttribute('aria-pressed', i === this.currentEpisode);
             chip.textContent = `Épisode ${i}`;
             chip.onclick = () => {
-                document.querySelectorAll('.episode-chip').forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
+                document.querySelectorAll('.episode-chip').forEach(c => this.markActive(c, c === chip));
                 this.currentEpisode = i;
                 this.syncUrlHash();
                 this.setServer(this.currentServer);
@@ -470,8 +449,7 @@ Nafy.Player = {
 
     highlightActiveEpisode() {
         document.querySelectorAll('.episode-chip').forEach((c, idx) => {
-            if (idx + 1 === this.currentEpisode) c.classList.add('active');
-            else c.classList.remove('active');
+            this.markActive(c, idx + 1 === this.currentEpisode);
         });
     },
 
@@ -487,9 +465,7 @@ Nafy.Player = {
         const srv = Nafy.Config.SERVERS[serverName];
         if (!srv || !this.currentId) return;
 
-        document.querySelectorAll('.server-btn').forEach(b => b.classList.remove('active'));
-        const activeBtn = document.getElementById(`btn-${serverName}`);
-        if (activeBtn) activeBtn.classList.add('active');
+        document.querySelectorAll('.server-btn').forEach(b => this.markActive(b, b.id === `btn-${serverName}`));
 
         const container = document.getElementById('player-container');
         if (!container) return;

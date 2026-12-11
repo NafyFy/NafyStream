@@ -81,9 +81,6 @@ Nafy.App = {
             if (e.key === 'Escape') {
                 Nafy.UI.closeInfoModal();
                 Nafy.UI.closeSettingsModal();
-                if (Nafy.Player && Nafy.Player.isCinemaMode) {
-                    Nafy.Player.toggleCinemaMode(false);
-                }
             }
         });
     },
@@ -565,28 +562,6 @@ Nafy.App = {
         }
     },
 
-    // ================= MES TITRES NOTÉS =================
-    renderRatings() {
-        const grid = document.getElementById('ratingsGrid');
-        const empty = document.getElementById('emptyRatings');
-        const ratings = Nafy.Storage.getRatings();
-        const list = Object.values(ratings);
-
-        if (!grid) return;
-        grid.innerHTML = '';
-
-        if (list.length > 0) {
-            if (empty) empty.style.display = 'none';
-            list.forEach(item => {
-                const card = Nafy.UI.createMediaCard(item, item.media_type || 'movie');
-                grid.appendChild(card);
-            });
-        } else {
-            if (empty) empty.style.display = 'block';
-        }
-    },
-
-    // ================= RECHERCHE EN TEMPS RÉEL =================
     onSearchInput(val) {
         const clearBtn = document.getElementById('clearSearchBtn');
         if (clearBtn) clearBtn.style.display = val.length > 0 ? 'block' : 'none';

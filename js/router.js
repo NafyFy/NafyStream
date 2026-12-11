@@ -80,10 +80,6 @@ Nafy.Router = {
                 Nafy.App.loadPersonFilmography(personId, personName);
                 return;
             }
-        } else if (route === 'ratings') {
-            this.setSection('ratings');
-            Nafy.App.renderRatings();
-            return;
         } else if (route === 'search') {
             const query = decodeURIComponent(parts.slice(1).join('/') || '');
             if (query) {
@@ -130,10 +126,6 @@ Nafy.Router = {
         }
         this.currentRoute = sectionId;
 
-        // Quitte le mode cinéma si actif
-        if (Nafy.Player && Nafy.Player.isCinemaMode) {
-            Nafy.Player.toggleCinemaMode(false);
-        }
 
         // Masque toutes les sections
         document.querySelectorAll('.view-section').forEach(sec => sec.style.display = 'none');
