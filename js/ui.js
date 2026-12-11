@@ -26,65 +26,69 @@ Nafy.UI = {
     },
 
     // ================= FABRICATION DES CARTES =================
+    // Film, Série ou Animé (animation japonaise)
+    typeOf(item, mediaType) {
+        if (item.original_language === 'ja' && (item.genre_ids || []).includes(16)) return { key: 'anime', label: 'Animé' };
+        return mediaType === 'tv' ? { key: 'tv', label: 'Série' } : { key: 'movie', label: 'Film' };
+    },
+
+    // Jaquette : l'affiche, ou à défaut le titre écrit sur un boîtier vide
+    posterHtml(item, title) {
+        return item.poster_path
+            ? `<img src="${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}" alt="" loading="lazy" width="342" height="513">`
+            : `<span class="card-noposter">${this.escapeHtml(title)}</span>`;
+    },
+
+    // Boîtier DVD : le titre est un vrai bouton qui couvre toute la carte (clavier compris)
     createMediaCard(item, mediaType = 'movie') {
         const card = document.createElement('div');
         card.className = 'media-card';
-        
+
         const title = item.title || item.name || 'Titre inconnu';
         const releaseDate = item.release_date || item.first_air_date || '';
-        const year = releaseDate ? releaseDate.substring(0, 4) : '—';
-        const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
-        const isTv = mediaType === 'tv';
-        const typeLabel = isTv ? 'Série' : 'Film';
-        
-        const posterUrl = item.poster_path 
-            ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}`
-            : 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=500&auto=format&fit=crop&q=60';
-
+        const year = releaseDate ? releaseDate.substring(0, 4) : '';
+        const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
+        const type = this.typeOf(item, mediaType);
         const isSaved = Nafy.Storage.isInWatchlist(item.id, mediaType);
         const userRating = Nafy.Storage.getRating(item.id, mediaType);
 
         card.innerHTML = `
             <div class="card-poster-wrapper">
-                <img src="${posterUrl}" alt="${this.escapeHtml(title)}" loading="lazy">
+                ${this.posterHtml(item, title)}
                 ${userRating > 0 ? `<div class="card-user-rating-badge"><i class="fa-solid fa-star"></i> ${userRating}/5</div>` : ''}
-                <button class="card-bookmark-btn ${isSaved ? 'saved' : ''}" title="${isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}" onclick="event.stopPropagation(); Nafy.UI.handleCardBookmark(this, ${item.id})">
-                    <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                <button class="card-bookmark-btn ${isSaved ? 'saved' : ''}" type="button" title="${isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}" aria-label="${isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste'}" aria-pressed="${isSaved}" onclick="event.stopPropagation(); Nafy.UI.handleCardBookmark(this, ${item.id})">
+                    <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark" aria-hidden="true"></i>
                 </button>
-                <div class="card-hover-overlay">
-                    <div class="card-play-btn"><i class="fa-solid fa-play"></i></div>
-                </div>
             </div>
             <div class="card-info">
-                <h3 class="card-title" title="${this.escapeHtml(title)}">${this.escapeHtml(title)}</h3>
+                <h3 class="card-title"><button class="card-open" type="button" title="${this.escapeHtml(title)}">${this.escapeHtml(title)}</button></h3>
                 <div class="card-meta-line">
-                    <span>${year}</span>
-                    <span class="meta-dot">•</span>
-                    <span>${typeLabel}</span>
-                    ${rating !== '—' ? `<span class="meta-dot">•</span><span class="card-meta-rating"><i class="fa-solid fa-star"></i> ${rating}</span>` : ''}
+                    <span class="type-tag type-${type.key}">${type.label}</span>
+                    ${year ? `<span>${year}</span>` : ''}
+                    ${rating ? `<span class="card-meta-rating" aria-label="Note TMDB ${rating}"><i class="fa-solid fa-star" aria-hidden="true"></i> ${rating}</span>` : ''}
                 </div>
             </div>
         `;
 
         card._mediaData = item;
         card._mediaType = mediaType;
-        card.onclick = () => this.openInfoModal(item.id, mediaType);
+        card.querySelector('.card-open').onclick = () => this.openInfoModal(item.id, mediaType);
 
         return card;
     },
 
+    // Top 10 : un boîtier avec une étiquette de rang collée dessus
     createTop10Card(item, rank) {
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'top10-card';
         const isTv = item.media_type === 'tv' || (!item.title && item.name);
-        const title = item.title || item.name;
-        const posterUrl = item.poster_path ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}` : '';
+        const title = item.title || item.name || 'Titre inconnu';
+        card.setAttribute('aria-label', `N° ${rank} : ${title}`);
 
         card.innerHTML = `
-            <div class="top10-rank-number">${rank}</div>
-            <div class="top10-poster-box">
-                <img src="${posterUrl}" alt="${this.escapeHtml(title)}" loading="lazy">
-            </div>
+            <span class="top10-poster-box">${this.posterHtml(item, title)}</span>
+            <span class="top10-rank-number" aria-hidden="true">${rank}</span>
         `;
 
         card.onclick = () => this.openInfoModal(item.id, isTv ? 'tv' : 'movie');
@@ -102,18 +106,18 @@ Nafy.UI = {
 
         card.innerHTML = `
             <div class="resume-thumb" style="background-image: url('${bgUrl}');">
-                <button class="resume-remove-btn" title="Supprimer de l'historique" onclick="event.stopPropagation(); Nafy.UI.handleRemoveResume(${item.id}, '${item.media_type === 'tv' ? 'tv' : 'movie'}')">
-                    <i class="fa-solid fa-xmark"></i>
+                <button class="resume-remove-btn" type="button" title="Supprimer de l'historique" aria-label="Retirer ${this.escapeHtml(item.title)} de l'historique" onclick="event.stopPropagation(); Nafy.UI.handleRemoveResume(${item.id}, '${item.media_type === 'tv' ? 'tv' : 'movie'}')">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
                 <div class="resume-progress-bar"><div class="resume-progress-fill"></div></div>
             </div>
             <div class="resume-info">
-                <div class="resume-title">${this.escapeHtml(item.title)}</div>
+                <button class="card-open resume-title" type="button">${this.escapeHtml(item.title)}</button>
                 <div class="resume-subtitle">${subtitle}</div>
             </div>
         `;
 
-        card.onclick = () => {
+        card.querySelector('.card-open').onclick = () => {
             Nafy.Router.navigate(`watch/${item.media_type}/${item.id}/${item.season || 1}/${item.episode || 1}`);
         };
 
@@ -121,7 +125,8 @@ Nafy.UI = {
     },
 
     createSagaCard(saga) {
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'saga-card';
         card.dataset.category = saga.category || 'all';
         card.dataset.name = (saga.name || '').toLowerCase();
@@ -129,17 +134,17 @@ Nafy.UI = {
         const countLabel = saga.count > 1 ? `${saga.count} films` : `${saga.count} film`;
         
         card.innerHTML = `
-            <div class="saga-backdrop" style="background-image: url('${saga.backdrop}');"></div>
-            <div class="saga-overlay"></div>
-            <div class="saga-content">
-                <div class="saga-meta-row">
-                    <span class="saga-pill-tag"><i class="fa-solid ${saga.icon}"></i> ${countLabel}</span>
-                </div>
-                <h3 class="saga-name">${this.escapeHtml(saga.name)}</h3>
-            </div>
-            <div class="saga-hover-action">
+            <span class="saga-backdrop" style="background-image: url('${saga.backdrop}');"></span>
+            <span class="saga-overlay"></span>
+            <span class="saga-content">
+                <span class="saga-meta-row">
+                    <span class="saga-pill-tag"><i class="fa-solid ${saga.icon}" aria-hidden="true"></i> ${countLabel}</span>
+                </span>
+                <span class="saga-name">${this.escapeHtml(saga.name)}</span>
+            </span>
+            <span class="saga-hover-action" aria-hidden="true">
                 <span class="saga-hover-btn"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
+            </span>
         `;
         card.onclick = () => {
             Nafy.Router.navigate(`collection/${saga.id}`);
@@ -153,6 +158,10 @@ Nafy.UI = {
         const item = card._mediaData;
         const mediaType = card._mediaType || 'movie';
         const isSaved = Nafy.Storage.toggleWatchlist(item, mediaType);
+        const label = isSaved ? 'Retirer de Ma Liste' : 'Ajouter à Ma Liste';
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', isSaved);
 
         if (isSaved) {
             btn.classList.add('saved');

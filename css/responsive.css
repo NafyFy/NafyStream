@@ -9,9 +9,6 @@
     .footer-container {
         grid-template-columns: 1fr 1fr;
     }
-    .top10-rank-number {
-        font-size: 6rem;
-    }
 }
 
 /* Tablette : la phrase "Ce soir" passe au-dessus du titre proposé */
@@ -74,10 +71,10 @@
     }
 
     .media-card {
-        flex: 0 0 145px;
-        width: 145px;
-        min-width: 145px;
-        max-width: 145px;
+        flex: 0 0 125px;
+        width: 125px;
+        min-width: 125px;
+        max-width: 125px;
     }
     .media-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -102,13 +99,6 @@
     }
 
     .top10-card {
-        flex: 0 0 190px;
-    }
-    .top10-rank-number {
-        font-size: 5rem;
-        margin-right: -15px;
-    }
-    .top10-poster-box {
-        width: 130px;
+        flex: 0 0 125px;
     }
 }

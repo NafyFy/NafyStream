@@ -440,9 +440,11 @@
 .resume-title {
     font-size: var(--fs-sm);
     font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+}
+.resume-remove-btn { z-index: 3; }
+.resume-card:has(.card-open:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
 }
 .resume-subtitle {
     font-size: var(--fs-2xs);
@@ -631,32 +633,22 @@
     right: -20px;
 }
 
-/* ================= CARTES DE FILM / SÉRIE ================= */
+/* ================= CARTES : BOÎTIERS DE DVD ================= */
 .media-card {
-    flex: 0 0 180px;
-    width: 180px;
-    min-width: 180px;
-    max-width: 180px;
-    background: var(--bg-card);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-    overflow: hidden;
+    flex: 0 0 160px;
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
     position: relative;
-    cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
-                box-shadow 0.25s ease, 
-                border-color 0.25s ease;
     display: flex;
     flex-direction: column;
-    user-select: none;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    box-sizing: border-box;
+    transition: transform var(--transition);
 }
 
-.media-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-active);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+/* On sort le boîtier de l'étagère au survol ou au clavier */
+.media-card:hover,
+.media-card:has(.card-open:focus-visible) {
+    transform: translateY(-8px);
     z-index: 5;
 }
 
@@ -665,61 +657,66 @@
     aspect-ratio: 2 / 3;
     width: 100%;
     background: var(--bg-card);
+    border-radius: var(--radius-xs);
     overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+/* tranche du boîtier */
+.card-poster-wrapper::before,
+.top10-poster-box::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 7px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.07) 60%, rgba(0, 0, 0, 0.25));
+    z-index: 1;
+    pointer-events: none;
+}
+/* bord du plastique */
+.card-poster-wrapper::after,
+.top10-poster-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(244, 237, 228, 0.12);
+    border-radius: inherit;
+    pointer-events: none;
 }
 
-.card-poster-wrapper img {
+.card-poster-wrapper img,
+.top10-poster-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.media-card:hover .card-poster-wrapper img {
-    transform: scale(1.05);
-}
-
-.card-hover-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.65) 100%);
-    opacity: 0;
+/* Pas d'affiche : le titre écrit à la main sur un boîtier vide */
+.card-noposter {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.25s ease;
+    height: 100%;
+    padding: var(--space-4);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    line-height: var(--lh-snug);
+    color: var(--text-muted);
+    background: var(--bg-elevated);
 }
 
-.media-card:hover .card-hover-overlay {
-    opacity: 1;
-}
-
-.card-play-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--on-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--fs-base);
-    box-shadow: 0 4px 14px var(--primary-glow);
-    transform: scale(0.85);
-    transition: transform 0.2s ease;
-}
-
-.media-card:hover .card-play-btn {
-    transform: scale(1);
+.media-card:has(.card-open:focus-visible) .card-poster-wrapper,
+.top10-card:focus-visible .top10-poster-box {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
 }
 
 .card-user-rating-badge {
     position: absolute;
     top: 8px;
-    left: 8px;
-    background: rgba(23, 18, 28, 0.85);
-    backdrop-filter: blur(6px);
+    left: 12px;
+    background: rgba(23, 18, 28, 0.9);
     border: 1px solid rgba(242, 201, 76, 0.4);
     color: var(--accent-gold);
     font-size: var(--fs-2xs);
@@ -736,8 +733,7 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: rgba(23, 18, 28, 0.75);
-    backdrop-filter: blur(6px);
+    background: rgba(23, 18, 28, 0.85);
     border: 1px solid rgba(244, 237, 228, 0.2);
     color: var(--text-main);
     cursor: pointer;
@@ -745,115 +741,133 @@
     align-items: center;
     justify-content: center;
     font-size: var(--fs-xs);
-    z-index: 2;
+    z-index: 3;
     opacity: 0;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .media-card:hover .card-bookmark-btn,
+.media-card:focus-within .card-bookmark-btn,
 .card-bookmark-btn.saved {
     opacity: 1;
+}
+@media (hover: none) {
+    .card-bookmark-btn { opacity: 1; }
 }
 
 .card-bookmark-btn.saved {
     background: var(--primary);
     border-color: var(--primary);
+    color: var(--on-primary);
 }
 
 .card-info {
-    padding: 10px 12px 12px;
-    background: var(--bg-card);
+    padding: var(--space-3) 2px 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
+    min-width: 0;
 }
 
 .card-title {
     font-size: var(--fs-sm);
     font-weight: 600;
+    line-height: var(--lh-snug);
+    min-width: 0;
+}
+
+/* Le titre est le bouton de la carte ; son ::after couvre tout le boîtier pour le clic */
+.card-open {
+    all: unset;
+    display: block;
+    width: 100%;
     color: var(--text-main);
+    cursor: pointer;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    width: 100%;
-    display: block;
-    margin-bottom: 2px;
+}
+.card-open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
 }
 
 .card-meta-line {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-size: var(--fs-2xs);
     color: var(--text-dim);
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
 }
 
-.meta-dot {
-    color: var(--text-dim);
+/* Étiquette de type : Film, Série, Animé */
+.type-tag {
     font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--tag-movie);
 }
+.type-tag.type-tv { color: var(--tag-series); }
+.type-tag.type-anime { color: var(--tag-anime); }
 
 .card-meta-rating {
-    color: var(--accent-gold);
-    font-weight: 600;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     gap: 3px;
 }
+.card-meta-rating i { color: var(--accent-gold); font-size: 0.85em; }
 
-/* ================= TOP 10 DU JOUR (STYLE NETFLIX) ================= */
+/* ================= TOP 10 : ÉTIQUETTE DE RANG SUR LE BOÎTIER ================= */
 .top10-card {
-    flex: 0 0 240px;
-    display: flex;
-    align-items: flex-end;
+    flex: 0 0 160px;
     position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
-    transition: var(--transition);
+    transition: transform var(--transition);
 }
-.top10-card:hover {
-    transform: translateY(-6px) scale(1.03);
-}
-
-.top10-rank-number {
-    font-size: 7.5rem;
-    font-weight: 700;
-    line-height: 0.75;
-    letter-spacing: -6px;
-    color: var(--bg-base);
-    -webkit-text-stroke: 4px var(--text-dim);
-    user-select: none;
-    position: relative;
-    z-index: 1;
-    margin-right: -25px;
-    transition: var(--transition);
-}
-.top10-card:hover .top10-rank-number {
-    -webkit-text-stroke: 4px var(--primary);
+.top10-card:hover,
+.top10-card:focus-visible {
+    transform: translateY(-8px);
+    outline: none;
 }
 
 .top10-poster-box {
-    width: 160px;
-    aspect-ratio: 2 / 3;
-    border-radius: var(--radius-md);
-    overflow: hidden;
+    display: block;
     position: relative;
-    z-index: 2;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background: var(--bg-card);
     box-shadow: var(--shadow-card);
-    border: 1px solid var(--border-subtle);
 }
-.top10-poster-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+
+.top10-rank-number {
+    position: absolute;
+    top: -6px;
+    left: 10px;
+    z-index: 2;
+    min-width: 2.1em;
+    padding: 2px 8px 4px;
+    background: var(--label);
+    color: var(--label-ink);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(-3deg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
+.top10-card:nth-child(even) .top10-rank-number { transform: rotate(2deg); }
 
 /* ================= GRILLE DE CATALOGUE / RECHERCHE ================= */
 .media-grid {
@@ -1506,6 +1520,12 @@
     padding: 6px 0 40px;
 }
 .saga-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -1554,6 +1574,7 @@
 .saga-card:hover .saga-content {
     transform: translateY(-2px);
 }
+.saga-meta-row, .saga-name { display: block; }
 .saga-meta-row {
     margin-bottom: 6px;
 }
@@ -1851,7 +1872,10 @@
     font-weight: 600;
     cursor: pointer;
     position: relative;
-    padding: 6px 12px;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 6px 2px;
     transition: var(--transition);
 }
 .bottom-nav-item i {

@@ -291,6 +291,8 @@ Nafy.App = {
             fetchPromise = Nafy.Api.getPopularMovies(page, sortBy, year, minRating);
         } else if (type === 'tv') {
             fetchPromise = Nafy.Api.getPopularTv(page, sortBy, year, minRating);
+        } else if (type === 'anime') {
+            fetchPromise = Nafy.Api.getAnime(page, sortBy, year, minRating);
         } else if (type === 'trending') {
             fetchPromise = Nafy.Api.getTrending('all', 'week', page);
         } else if (type === 'genre') {
@@ -309,7 +311,7 @@ Nafy.App = {
 
             if (data.results && data.results.length > 0) {
                 data.results.forEach(item => {
-                    const mediaType = this.browseState.type === 'tv' ? 'tv' : (item.media_type || 'movie');
+                    const mediaType = (type === 'tv' || type === 'anime') ? 'tv' : (item.media_type || 'movie');
                     if (mediaType === 'person') return;
                     const card = Nafy.UI.createMediaCard(item, mediaType);
                     grid.appendChild(card);

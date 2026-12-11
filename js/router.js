@@ -91,16 +91,20 @@ Nafy.Router = {
                 Nafy.App.search(query, false);
                 return;
             }
+        } else if (route === 'anime') {
+            this.setSection('browse', 'anime');
+            Nafy.App.loadCatalog('anime', 'Animés');
+            return;
         } else if (route === 'movies') {
-            this.setSection('browse');
+            this.setSection('browse', 'movies');
             Nafy.App.loadCatalog('movie', 'Films');
             return;
         } else if (route === 'series') {
-            this.setSection('browse');
+            this.setSection('browse', 'series');
             Nafy.App.loadCatalog('tv', 'Séries TV');
             return;
         } else if (route === 'trending') {
-            this.setSection('browse');
+            this.setSection('browse', 'trending');
             Nafy.App.loadCatalog('trending', 'Tendances');
             return;
         } else if (route === 'watchlist') {
@@ -114,7 +118,8 @@ Nafy.Router = {
         Nafy.App.renderHome();
     },
 
-    setSection(sectionId) {
+    // navTarget : le lien de menu à surligner quand plusieurs pages partagent une section (Films, Séries…)
+    setSection(sectionId, navTarget = sectionId) {
         // Quitter le lecteur décharge la vidéo, sinon le son continue en arrière-plan
         if (this.currentRoute === 'player' && sectionId !== 'player') {
             const playerBox = document.getElementById('player-container');
@@ -135,7 +140,7 @@ Nafy.Router = {
 
         // Met à jour la classe active sur les liens nav desktop & mobile
         document.querySelectorAll('.nav-link, .bottom-nav-item').forEach(link => {
-            if (link.dataset.target === sectionId) {
+            if (link.dataset.target === navTarget) {
                 link.classList.add('active');
             } else {
                 link.classList.remove('active');

@@ -64,6 +64,20 @@ Nafy.Api = {
         return this.fetchJson('/discover/tv', params);
     },
 
+    // Animés : séries d'animation japonaises
+    getAnime(page = 1, sort = 'popularity.desc', year = null, minRating = null) {
+        const params = {
+            with_genres: 16,
+            with_original_language: 'ja',
+            sort_by: sort,
+            page: page,
+            'vote_count.gte': 30
+        };
+        if (year) params.first_air_date_year = year;
+        if (minRating) params['vote_average.gte'] = minRating;
+        return this.fetchJson('/discover/tv', params);
+    },
+
     getTopRatedMovies(page = 1) {
         return this.fetchJson('/movie/top_rated', { page });
     },
