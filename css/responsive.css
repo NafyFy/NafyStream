@@ -8,20 +8,18 @@
     }
 }
 
-/* Tablette et mobile : bandeau moins haut, image plus couverte pour lire le texte */
+/* Tablette et mobile : l'image passe en bandeau au-dessus du texte */
 @media (max-width: 900px) {
     .tonight {
         min-height: 0;
-        padding-top: var(--space-6);
-        padding-bottom: var(--space-6);
-        padding-inline: calc(50vw - 50% + 16px);
-        background-position: center top;
-        background-size: auto 62%;
+        padding: calc(var(--space-6) + 200px) calc(50vw - 50% + 16px) var(--space-6);
     }
     .tonight::before {
-        background: linear-gradient(0deg, var(--bg-base) 42%, color-mix(in srgb, var(--bg-base) 55%, transparent) 70%, color-mix(in srgb, var(--bg-base) 75%, transparent) 100%);
+        inset: 0 0 auto 0;
+        height: 200px;
+        border-left: 0;
+        border-bottom: 6px solid var(--primary);
     }
-    .tonight-pick { padding-top: 120px; }
 }
 
 /* Écrans moyens : la barre de recherche ne tient plus à côté du menu, elle passe dans le tiroir */
@@ -95,7 +93,7 @@
     }
 
     .top10-poster-box { width: 105px; }
-    .top10-rank-number { font-size: 110px; -webkit-text-stroke-width: 2px; margin-right: -14px; }
+    .top10-rank-number { font-size: 100px; margin-right: 4px; }
 }
 
 /* Fiche : jaquette plus petite, titre lisible sur téléphone */

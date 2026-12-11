@@ -52,10 +52,13 @@ button, input, select {
     justify-content: center;
     gap: 8px;
     padding: 10px 20px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     font-size: var(--fs-base);
-    font-weight: 600;
-    border: none;
+    font-weight: 800;
+    font-stretch: 80%;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border: 2px solid transparent;
     cursor: pointer;
     transition: var(--transition);
     text-decoration: none;
@@ -65,28 +68,28 @@ button, input, select {
 .btn-primary {
     background: var(--primary);
     color: var(--on-primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary);
 }
 .btn-primary:hover {
     background: var(--primary-hover);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary-hover);
 }
 
 .btn-secondary {
-    background: rgba(244, 237, 228, 0.1);
+    background: transparent;
     color: var(--text-main);
-    border: 1px solid rgba(244, 237, 228, 0.15);
+    border: 2px solid var(--primary);
 }
 .btn-secondary:hover {
-    background: rgba(244, 237, 228, 0.18);
-    border-color: rgba(244, 237, 228, 0.3);
+    background: var(--primary);
+    color: var(--on-primary);
 }
 
 .btn-icon {
     width: 40px;
     height: 40px;
     padding: 0;
-    border-radius: var(--radius-full);
+    border-radius: 0;
     background: rgba(244, 237, 228, 0.06);
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
@@ -208,14 +211,16 @@ button, input, select {
     font-size: var(--fs-md);
 }
 
-/* Titres en Bricolage Grotesque, ronde et grasse ; le reste en DM Sans */
+/* Titres façon affiche : Archivo très serrée, en majuscules */
 .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title,
 .player-title-info h2, .modal-title, .person-info h1, .timeline-title, .saga-name,
 .stat-num, .empty-state h3, .brand-logo {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: var(--lh-tight);
+    font-stretch: 68%;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 0.95;
     text-wrap: balance;
 }
 

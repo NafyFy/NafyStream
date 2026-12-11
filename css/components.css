@@ -9,15 +9,16 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background: var(--bg-glass);
-    border-bottom: 1px solid var(--border-subtle);
-    transition: var(--transition);
+    /* La barre de menu est un aplat de la couleur du thème */
+    background: var(--primary);
+    color: var(--on-primary);
 }
 
 .nav-container {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 0 24px;
+    min-height: 60px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -35,10 +36,8 @@
     align-items: center;
     gap: 6px;
     text-decoration: none;
-    color: var(--text-main);
-    font-size: var(--fs-lg);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    color: var(--on-primary);
+    font-size: var(--fs-xl);
     user-select: none;
 }
 
@@ -49,17 +48,21 @@
 
 .main-nav {
     display: flex;
-    align-items: center;
-    gap: 20px;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 0;
 }
 
 .nav-link {
     background: transparent;
     border: none;
-    color: var(--text-muted);
+    color: var(--on-primary);
     font-size: var(--fs-base);
-    font-weight: 500;
-    padding: 6px 0;
+    font-weight: 800;
+    font-stretch: 80%;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0 12px;
     border-radius: 0;
     cursor: pointer;
     position: relative;
@@ -68,27 +71,23 @@
 }
 
 .nav-link:hover {
-    color: var(--text-main);
-    background: transparent;
+    background: rgba(0, 0, 0, 0.12);
 }
 
 .nav-link.active {
-    color: var(--text-main);
-    font-weight: 700;
-    background: transparent;
+    color: var(--primary);
+    background: var(--on-primary);
     border: none;
 }
 
-.nav-link.active::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--primary);
-    border-radius: 2px;
+#main-header .nav-right .btn-icon,
+#main-header .mobile-search-toggle {
+    background: transparent;
+    color: var(--on-primary);
+    border: 2px solid var(--on-primary);
 }
+#main-header .nav-right .btn-icon:hover { background: rgba(0, 0, 0, 0.14); }
+#main-header .nav-container :focus-visible { outline-color: var(--on-primary); }
 
 .nav-right {
     display: flex;
@@ -101,17 +100,15 @@
     display: flex;
     align-items: center;
     width: 280px;
-    background: rgba(244, 237, 228, 0.07);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
+    background: var(--bg-base);
+    border: 2px solid var(--on-primary);
+    border-radius: 0;
     padding: 6px 14px 6px 38px;
     transition: var(--transition);
 }
 
 .search-bar-wrapper:focus-within {
     width: 340px;
-    background: rgba(244, 237, 228, 0.12);
-    border-color: var(--primary);
 }
 
 .search-bar-wrapper .search-icon {
@@ -179,28 +176,27 @@
 
 /* ================= CE SOIR ON REGARDE… ================= */
 .tonight {
-    /* Bandeau pleine largeur : l'image du titre proposé, comme quand on allume la télé */
+    /* Affiche coupée en deux : le texte à gauche, l'image du titre à droite */
     position: relative;
     margin-inline: calc(50% - 50vw);
-    padding: var(--space-7) calc(50vw - 50% + clamp(16px, 4vw, 48px)) var(--space-7);
-    min-height: min(78vh, 640px);
+    padding: var(--space-7) calc(50vw - 50% + clamp(16px, 4vw, 48px));
+    padding-right: calc(45% + var(--space-6));
+    min-height: min(72vh, 580px);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     gap: var(--space-6);
     margin-bottom: var(--space-6);
-    background: var(--bg-surface) var(--tonight-bg, none) center 20% / cover no-repeat;
+    background: var(--bg-base);
     isolation: isolate;
 }
 .tonight::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 0 55%;
     z-index: -1;
-    background:
-        linear-gradient(90deg, var(--bg-base) 0%, color-mix(in srgb, var(--bg-base) 80%, transparent) 38%, transparent 75%),
-        linear-gradient(0deg, var(--bg-base) 0%, transparent 45%),
-        linear-gradient(180deg, color-mix(in srgb, var(--bg-base) 70%, transparent) 0%, transparent 25%);
+    border-left: 6px solid var(--primary);
+    background: var(--bg-surface) var(--tonight-bg, none) center 20% / cover no-repeat;
 }
 
 .tonight-ask {
@@ -213,8 +209,10 @@
 .tonight-title {
     font-family: var(--font-display);
     font-size: var(--fs-xl);
-    font-weight: 800;
-    line-height: 1.3;
+    font-stretch: 75%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.2;
     text-wrap: pretty;
 }
 
@@ -245,6 +243,7 @@
     border-bottom: 3px solid var(--primary);
     color: var(--primary);
     font: inherit;
+    text-transform: inherit;
     padding: 0 0.65em 0 0.1em;
     cursor: pointer;
 }
@@ -261,7 +260,7 @@
 }
 
 .tonight-pick {
-    max-width: 600px;
+    max-width: 640px;
 }
 
 .tonight-poster {
@@ -288,16 +287,20 @@
 
 .tonight-pick-label {
     font-size: var(--fs-sm);
-    font-weight: 700;
+    font-weight: 800;
+    font-stretch: 80%;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--primary);
 }
 
 .tonight-pick-title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem);
+    font-stretch: 66%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
     text-wrap: balance;
     margin: var(--space-2) 0 var(--space-3);
 }
@@ -504,7 +507,7 @@
 }
 
 .row-title {
-    font-size: var(--fs-xl);
+    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
     color: var(--text-main);
     display: inline-flex;
     align-items: center;
@@ -591,7 +594,7 @@
     right: -20px;
 }
 
-/* ================= CARTES : AFFICHES ARRONDIES ================= */
+/* ================= CARTES : AFFICHES À ANGLES DROITS ================= */
 .media-card {
     flex: 0 0 160px;
     width: 160px;
@@ -610,10 +613,18 @@
     border-radius: var(--radius-md);
     overflow: hidden;
 }
-.card-poster-wrapper img { transition: transform 0.25s ease; }
-.media-card:hover .card-poster-wrapper img,
-.top10-card:hover .top10-poster-box img {
-    transform: translateY(-4px);
+.card-poster-wrapper::after,
+.top10-poster-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 0 var(--primary);
+    transition: box-shadow 0.15s ease;
+    pointer-events: none;
+}
+.media-card:hover .card-poster-wrapper::after,
+.top10-card:hover .top10-poster-box::after {
+    box-shadow: inset 0 0 0 4px var(--primary);
 }
 .card-poster-wrapper img,
 .top10-poster-box img {
@@ -689,7 +700,9 @@
 
 .card-title {
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 800;
+    font-stretch: 80%;
+    text-transform: uppercase;
     line-height: var(--lh-snug);
     min-width: 0;
 }
@@ -726,11 +739,14 @@
 /* Étiquette de type : Film, Série, Animé */
 .type-tag {
     font-size: var(--fs-2xs);
-    font-weight: 600;
-    color: var(--tag-movie);
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    background: var(--tag-movie);
+    color: var(--text-inverse);
 }
-.type-tag.type-tv { color: var(--tag-series); }
-.type-tag.type-anime { color: var(--tag-anime); }
+.type-tag.type-tv { background: var(--tag-series); }
+.type-tag.type-anime { background: var(--tag-anime); }
 
 .card-meta-rating {
     color: var(--text-muted);
@@ -740,7 +756,7 @@
 }
 .card-meta-rating i { color: var(--accent-gold); font-size: 0.85em; }
 
-/* ================= TOP 10 : GRANDS CHIFFRES EN CONTOUR ================= */
+/* ================= TOP 10 : GROS CHIFFRES PLEINS ================= */
 .top10-card {
     flex: none;
     display: flex;
@@ -756,13 +772,13 @@
 
 .top10-rank-number {
     font-family: var(--font-display);
-    font-size: 150px;
-    font-weight: 800;
-    line-height: 0.78;
-    letter-spacing: -0.07em;
-    color: var(--bg-base);
-    -webkit-text-stroke: 3px var(--primary);
-    margin-right: -20px;
+    font-size: 130px;
+    font-stretch: 62%;
+    font-weight: 900;
+    line-height: 0.76;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-right: 8px;
     user-select: none;
 }
 

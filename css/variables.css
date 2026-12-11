@@ -61,10 +61,10 @@
     --space-7: 48px;
 
     /* Rayons : boîtiers presque carrés, seules les étiquettes sont en pastille */
-    --radius-xs: 6px;
-    --radius-sm: 10px;
-    --radius-md: 14px;
-    --radius-lg: 18px;
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
     --radius-full: 9999px;
 
     /* Échelle typographique (base 16px, rapport ~1.2) */
@@ -82,9 +82,9 @@
     --lh-snug: 1.3;
     --lh-body: 1.55;
 
-    /* Typographie (2 familles) */
-    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-main: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Typographie : une seule famille (Archivo), serrée pour les titres */
+    --font-display: 'Archivo', system-ui, sans-serif;
+    --font-main: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
     /* Ombres : un objet posé, pas une lueur */
     --shadow-card: 0 6px 12px rgba(0, 0, 0, 0.45);
