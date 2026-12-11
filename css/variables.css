@@ -65,7 +65,7 @@
     --radius-sm: 0;
     --radius-md: 0;
     --radius-lg: 0;
-    --radius-full: 9999px;
+    --radius-full: 0; /* Affiche : pas de pilules, des aplats */
 
     /* Échelle typographique (base 16px, rapport ~1.2) */
     --fs-2xs: 0.75rem;     /* 12px : étiquettes, badges */
