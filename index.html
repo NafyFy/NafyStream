@@ -538,92 +538,60 @@
     <div id="infoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;" onclick="if(event.target.id==='infoModal') Nafy.UI.closeInfoModal()">
         <div class="modal-dialog">
             <button class="modal-close-btn" onclick="Nafy.UI.closeInfoModal()" title="Fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            <div class="modal-banner" id="modalBanner">
-                <div class="modal-gradient"></div>
-                <div class="modal-banner-content">
+            <div class="modal-banner" id="modalBanner"><div class="modal-gradient"></div></div>
+
+            <!-- En-tête : la jaquette posée sur l'image, le titre à côté -->
+            <div class="modal-head">
+                <img id="modalPoster" class="modal-poster" alt="" width="342" height="513">
+                <div class="modal-head-text">
                     <h2 id="modalTitle" class="modal-title">Titre</h2>
                     <div class="modal-meta-row">
-                        <span id="modalRating" class="badge-rating"><i class="fa-solid fa-star"></i> 8.2</span>
-                        <span id="modalYear" class="meta-pill">2026</span>
+                        <span id="modalRating" class="badge-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> —</span>
+                        <span id="modalYear" class="meta-pill">—</span>
                         <span id="modalType" class="meta-pill">Film</span>
-                        <span id="modalRuntime" class="meta-pill">1h 55m</span>
+                        <span id="modalRuntime" class="meta-pill">—</span>
                     </div>
                     <div class="modal-actions-bar">
-                        <button id="modalPlayBtn" class="btn btn-primary">
-                            <i class="fa-solid fa-play"></i> Regarder
+                        <button id="modalPlayBtn" class="btn btn-primary" type="button">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> Regarder
                         </button>
-                        <button id="modalBookmarkBtn" class="btn btn-secondary">
-                            <i class="fa-regular fa-bookmark"></i> Ma Liste
+                        <button id="modalBookmarkBtn" class="btn btn-secondary" type="button">
+                            <i class="fa-regular fa-bookmark" aria-hidden="true"></i> Ma Liste
                         </button>
                     </div>
                 </div>
-            </div>
-
-            <!-- Onglets de la modale -->
-            <div class="modal-tabs-header">
-                <button class="modal-tab-btn active" data-tab="synopsis" onclick="Nafy.UI.switchModalTab('synopsis')">
-                    Synopsis
-                </button>
-                <button class="modal-tab-btn" data-tab="reviews" onclick="Nafy.UI.switchModalTab('reviews')">
-                    Avis spectateurs
-                </button>
-                <button class="modal-tab-btn" data-tab="providers" onclick="Nafy.UI.switchModalTab('providers')">
-                    Plateformes
-                </button>
             </div>
 
             <div class="modal-body">
-                <!-- Onglet 1 : Synopsis, Trailer, Casting -->
-                <div id="modalTab-synopsis" class="modal-tab-content active">
-                    <div class="modal-columns">
-                        <div class="modal-main-col">
-                            <h3 style="font-size:1.1rem; margin-bottom:8px;">Histoire</h3>
-                            <p id="modalOverview" class="modal-overview">Description...</p>
-                            
-                            <div id="modalTrailerContainer" class="modal-trailer-wrapper" style="display:none;">
-                                <h3 style="font-size:1.1rem; margin-bottom:8px;">Bande-annonce officielle</h3>
-                                <div class="trailer-iframe-box">
-                                    <iframe id="modalTrailerIframe" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                </div>
-                            </div>
+                <div class="modal-main-col">
+                    <h3 class="modal-section-title">Histoire</h3>
+                    <p id="modalOverview" class="modal-overview">…</p>
 
-                            <h3 style="font-size:1.1rem; margin-bottom:8px; margin-top:16px;">
-                                Distribution
-                            </h3>
-                            <div id="modalCastList" class="modal-cast-grid"></div>
-                        </div>
+                    <h3 class="modal-section-title">Distribution</h3>
+                    <div id="modalCastList" class="modal-cast-grid"></div>
 
-                        <div class="modal-side-col">
-                            <div class="side-meta-block">
-                                <span class="meta-label">Genres</span>
-                                <div id="modalGenresList" class="genre-tags-list"></div>
-                            </div>
-                            <div class="side-meta-block">
-                                <span class="meta-label">Date de sortie</span>
-                                <span id="modalReleaseDate" class="meta-val">-</span>
-                            </div>
-                            <div class="side-meta-block">
-                                <span class="meta-label">Note spectateurs</span>
-                                <span id="modalVotes" class="meta-val">-</span>
-                            </div>
-                            <div class="side-meta-block">
-                                <span class="meta-label">Statut</span>
-                                <span id="modalStatus" class="meta-val">Sorti</span>
-                            </div>
+                    <div id="modalTrailerContainer" class="modal-trailer-wrapper" style="display:none;">
+                        <h3 class="modal-section-title">Bande-annonce officielle</h3>
+                        <div class="trailer-iframe-box">
+                            <iframe id="modalTrailerIframe" title="Bande-annonce" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                         </div>
                     </div>
-                </div>
 
-                <!-- Onglet 2 : Avis -->
-                <div id="modalTab-reviews" class="modal-tab-content">
-                    <h3 style="margin-bottom:12px;">Commentaires & Critiques</h3>
-                    <div id="modalReviewsList"></div>
-                </div>
-
-                <!-- Onglet 3 : Plateformes -->
-                <div id="modalTab-providers" class="modal-tab-content">
-                    <h3 style="margin-bottom:12px;">Disponibilité en France</h3>
+                    <h3 class="modal-section-title">Disponibilité en France</h3>
                     <div id="modalProvidersList" class="genre-tags-list"></div>
+
+                    <!-- Les avis sont longs et en anglais la plupart du temps : repliés par défaut -->
+                    <details class="modal-more">
+                        <summary class="modal-section-title">Avis spectateurs</summary>
+                        <div id="modalReviewsList"></div>
+                    </details>
+
+                    <dl class="modal-facts">
+                        <div><dt class="meta-label">Genres</dt><dd id="modalGenresList" class="genre-tags-list"></dd></div>
+                        <div><dt class="meta-label">Date de sortie</dt><dd id="modalReleaseDate" class="meta-val">—</dd></div>
+                        <div><dt class="meta-label">Note spectateurs</dt><dd id="modalVotes" class="meta-val">—</dd></div>
+                        <div><dt class="meta-label">Statut</dt><dd id="modalStatus" class="meta-val">—</dd></div>
+                    </dl>
                 </div>
             </div>
         </div>

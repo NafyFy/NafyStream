@@ -233,7 +233,8 @@ Nafy.UI = {
         const requestId = this.modalRequestId = (this.modalRequestId || 0) + 1;
         document.querySelectorAll('.modal-saga-link').forEach(el => el.remove());
 
-        this.switchModalTab('synopsis');
+        document.getElementById('modalPoster').removeAttribute('src');
+        modal.querySelector('.modal-dialog').scrollTop = 0;
 
         document.getElementById('modalTitle').textContent = 'Chargement...';
         document.getElementById('modalOverview').textContent = '';
@@ -259,6 +260,9 @@ Nafy.UI = {
                 banner.style.backgroundImage = `url('${Nafy.Config.TMDB_IMAGE_BASE}${data.poster_path}')`;
             }
 
+            const poster = document.getElementById('modalPoster');
+            if (data.poster_path) poster.src = `${Nafy.Config.TMDB_IMAGE_BASE}${data.poster_path}`;
+
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalRating').innerHTML = `<i class="fa-solid fa-star"></i> ${rating}`;
             document.getElementById('modalYear').textContent = year;
@@ -268,8 +272,6 @@ Nafy.UI = {
             document.getElementById('modalReleaseDate').textContent = data.release_date || data.first_air_date || 'Non communiquée';
             document.getElementById('modalVotes').textContent = `${rating} / 10 (${data.vote_count || 0} avis)`;
             document.getElementById('modalStatus').textContent = this.STATUS_FR[data.status] || data.status || '—';
-
-            // Notation personnelle dans la modale
 
             // Genres
             const genresList = document.getElementById('modalGenresList');
@@ -317,10 +319,6 @@ Nafy.UI = {
                 data.reviews.results.slice(0, 4).forEach(r => {
                     const box = document.createElement('div');
                     box.className = 'review-item-box';
-                    box.style.marginBottom = '14px';
-                    box.style.padding = '12px';
-                    box.style.background = 'rgba(244,237,228,0.04)';
-                    box.style.borderRadius = '8px';
                     box.innerHTML = `
                         <strong style="color:var(--text-main); font-size:0.9rem;">${this.escapeHtml(r.author)}</strong>
                         <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.5; margin-top:6px;">${this.escapeHtml(r.content.substring(0, 320))}...</p>
@@ -403,17 +401,6 @@ Nafy.UI = {
         this.hideDialog(modal);
         const iframe = document.getElementById('modalTrailerIframe');
         if (iframe) iframe.src = '';
-    },
-
-    switchModalTab(tabId) {
-        document.querySelectorAll('.modal-tab-btn').forEach(btn => {
-            if (btn.dataset.tab === tabId) btn.classList.add('active');
-            else btn.classList.remove('active');
-        });
-        document.querySelectorAll('.modal-tab-content').forEach(c => {
-            if (c.id === `modalTab-${tabId}`) c.classList.add('active');
-            else c.classList.remove('active');
-        });
     },
 
     updateBookmarkButton(btn, id, mediaType = 'movie') {

@@ -929,7 +929,7 @@
     background: var(--bg-surface);
     border-radius: var(--radius-lg);
     width: 100%;
-    max-width: 920px;
+    max-width: 780px;
     max-height: 90vh;
     overflow-y: auto;
     border: 1px solid var(--border-light);
@@ -967,105 +967,112 @@
 
 .modal-banner {
     position: relative;
-    height: 340px;
+    height: 220px;
     background-size: cover;
-    background-position: center top;
-    display: flex;
-    align-items: flex-end;
+    background-position: center 20%;
 }
 
 .modal-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.1) 0%,
-        rgba(18, 20, 28, 0.8) 70%,
-        var(--bg-surface) 100%
-    );
+    background: linear-gradient(180deg, transparent 30%, var(--bg-surface) 100%);
 }
 
-.modal-banner-content {
+/* La jaquette chevauche l'image, comme un boîtier posé dessus */
+.modal-head {
     position: relative;
-    z-index: 2;
-    padding: 24px 30px;
-    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-5);
+    margin-top: -120px;
+    padding: 0 30px;
+}
+
+.modal-poster {
+    flex: none;
+    width: 150px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
+.modal-head-text {
+    min-width: 0;
+    padding-bottom: 4px;
 }
 
 .modal-title {
+    font-family: var(--font-display);
     font-size: var(--fs-2xl);
     font-weight: 700;
+    line-height: 1.1;
     color: var(--text-main);
     margin-bottom: 10px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .modal-meta-row {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
 }
 
 .modal-actions-bar {
     display: flex;
-    gap: 12px;
-}
-
-.modal-tabs-header {
-    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    padding: 0 30px;
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.modal-tab-btn {
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    color: var(--text-muted);
-    font-size: var(--fs-base);
-    font-weight: 700;
-    padding: 12px 16px;
-    cursor: pointer;
-    transition: var(--transition);
-}
-.modal-tab-btn:hover {
-    color: var(--text-main);
-}
-.modal-tab-btn.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
 }
 
 .modal-body {
     padding: 24px 30px 30px;
 }
 
-.modal-tab-content {
-    display: none;
+.modal-section-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 22px 0 8px;
 }
-.modal-tab-content.active {
-    display: block;
+.modal-main-col > .modal-section-title:first-of-type { margin-top: 0; }
+
+/* Avis repliés : on les ouvre si on veut */
+.modal-more { margin-top: 22px; }
+.modal-more > summary {
+    cursor: pointer;
+    margin: 0;
+    width: fit-content;
+}
+.modal-more[open] > summary { margin-bottom: 10px; }
+.review-item-box {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
 }
 
-.modal-columns {
+/* Fiche technique en bas, comme au dos d'un boîtier */
+.modal-facts {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px 24px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border-light);
 }
+.modal-facts dd { margin: 0; }
 
 .modal-overview {
     font-size: var(--fs-base);
     color: var(--text-muted);
     line-height: 1.7;
-    margin-bottom: 24px;
+    margin-bottom: 0;
 }
 
-.modal-trailer-wrapper {
-    margin-bottom: 24px;
-}
 
 .trailer-iframe-box {
     position: relative;
@@ -1087,10 +1094,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-}
-
-.side-meta-block {
-    margin-bottom: 18px;
 }
 
 .meta-label {
@@ -1635,8 +1638,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(229, 9, 20, 0.12);
-    border: 1px solid rgba(229, 9, 20, 0.3);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
     padding: 10px 16px;
     border-radius: var(--radius-sm);
     margin-bottom: 18px;

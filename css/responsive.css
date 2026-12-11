@@ -3,9 +3,6 @@
    ======================================================== */
 
 @media (max-width: 1024px) {
-    .modal-columns {
-        grid-template-columns: 1fr;
-    }
     .footer-container {
         grid-template-columns: 1fr 1fr;
     }
@@ -101,4 +98,16 @@
     .top10-card {
         flex: 0 0 125px;
     }
+}
+
+/* Fiche : jaquette plus petite, titre lisible sur téléphone */
+@media (max-width: 600px) {
+    .modal-overlay { padding: 0; }
+    .modal-dialog { max-height: 100dvh; border-radius: 0; }
+    .modal-banner { height: 160px; }
+    .modal-head { margin-top: -80px; padding: 0 16px; gap: var(--space-3); align-items: flex-start; }
+    .modal-poster { width: 96px; }
+    .modal-head-text { flex: 1 1 0; padding-top: 88px; } /* le texte commence sous l'image */
+    .modal-title { font-size: var(--fs-xl); }
+    .modal-body { padding: 18px 16px 24px; }
 }
