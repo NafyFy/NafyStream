@@ -49,6 +49,11 @@
     --border-subtle: rgba(244, 237, 228, 0.07);
     --border-light: rgba(244, 237, 228, 0.14);
     --border-focus: var(--primary);
+    --border-active: var(--border-light);
+    /* anciens noms encore utilisés par quelques règles */
+    --text-primary: var(--text-main);
+    --text-secondary: var(--text-muted);
+    --bg-surface-elevated: var(--bg-elevated);
 
     /* Espacements */
     --space-1: 4px;
