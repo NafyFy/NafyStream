@@ -326,7 +326,7 @@ Nafy.UI = {
                     reviewsContainer.appendChild(box);
                 });
             } else {
-                reviewsContainer.innerHTML = '<p class="text-muted" style="font-size:0.9rem;">Aucun avis de spectateur répertorié pour ce titre.</p>';
+                reviewsContainer.innerHTML = '<p class="text-muted" style="font-size:0.9rem;">Personne n’a encore donné son avis.</p>';
             }
 
             // Plateformes légales (Watch providers)
@@ -342,7 +342,7 @@ Nafy.UI = {
                     provContainer.appendChild(pill);
                 });
             } else {
-                provContainer.innerHTML = '<p class="text-muted" style="font-size:0.9rem;">Non disponible sur les abonnements officiels en France.</p>';
+                provContainer.innerHTML = '<p class="text-muted" style="font-size:0.9rem;">Sur aucune plateforme française pour l’instant.</p>';
             }
 
             // Saga / Franchise liée
@@ -351,7 +351,7 @@ Nafy.UI = {
                 sagaBanner.className = 'modal-saga-link';
                 sagaBanner.innerHTML = `
                     <i class="fa-solid fa-layer-group" style="color:var(--primary);"></i>
-                    <span>Fait partie de la collection <strong>${this.escapeHtml(data.belongs_to_collection.name)}</strong></span>
+                    <span>Fait partie de la saga <strong>${this.escapeHtml(data.belongs_to_collection.name)}</strong></span>
                     <button class="btn btn-sm btn-secondary" onclick="Nafy.UI.closeInfoModal(); Nafy.Router.navigate('collection/${data.belongs_to_collection.id}')">Voir la saga</button>
                 `;
                 document.querySelector('.modal-main-col').prepend(sagaBanner);
