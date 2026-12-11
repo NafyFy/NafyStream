@@ -237,6 +237,10 @@ Nafy.UI = {
         modal.querySelector('.modal-dialog').scrollTop = 0;
 
         document.getElementById('modalTitle').textContent = 'Chargement...';
+        // Pas de clic sur les boutons d'un titre précédent pendant le chargement
+        modal.classList.remove('modal-error');
+        document.getElementById('modalPlayBtn').disabled = true;
+        document.getElementById('modalBookmarkBtn').disabled = true;
         document.getElementById('modalOverview').textContent = '';
         document.getElementById('modalTrailerContainer').style.display = 'none';
         document.getElementById('modalTrailerIframe').src = '';
@@ -359,12 +363,14 @@ Nafy.UI = {
 
             // Boutons d'action du modal
             const playBtn = document.getElementById('modalPlayBtn');
+            playBtn.disabled = false;
             playBtn.onclick = () => {
                 this.closeInfoModal();
                 Nafy.Router.navigate(`watch/${mediaType}/${id}`);
             };
 
             const bookmarkBtn = document.getElementById('modalBookmarkBtn');
+            bookmarkBtn.disabled = false;
             this.updateBookmarkButton(bookmarkBtn, id, mediaType);
             bookmarkBtn.onclick = () => {
                 Nafy.Storage.toggleWatchlist(data, mediaType);
@@ -373,6 +379,15 @@ Nafy.UI = {
 
         } catch (err) {
             console.error("Erreur détails modal :", err);
+            if (requestId !== this.modalRequestId) return;
+            modal.classList.add('modal-error');
+            document.getElementById('modalBanner').style.backgroundImage = '';
+            document.getElementById('modalPoster').removeAttribute('src');
+            ['modalRating', 'modalYear', 'modalType', 'modalRuntime'].forEach(id => { document.getElementById(id).textContent = '—'; });
+            document.getElementById('modalTitle').textContent = 'Fiche introuvable';
+            document.getElementById('modalOverview').textContent = 'TMDB ne répond pas pour ce titre. Réessaie dans un moment.';
+            document.getElementById('modalProvidersList').innerHTML = '';
+            document.getElementById('modalReviewsList').innerHTML = '';
         }
     },
 

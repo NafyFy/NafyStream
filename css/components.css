@@ -1792,3 +1792,13 @@
     font-size: var(--fs-xl);
     line-height: 0.95;
 }
+
+/* Fiche en erreur : seul le message reste */
+#infoModal.modal-error .modal-meta-row,
+#infoModal.modal-error .modal-actions-bar,
+#infoModal.modal-error .modal-poster,
+#infoModal.modal-error .modal-banner,
+#infoModal.modal-error .modal-main-col > :not(.modal-overview) {
+    display: none !important;
+}
+#infoModal.modal-error .modal-head { margin-top: 0; padding-top: 40px; }
