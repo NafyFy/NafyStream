@@ -208,13 +208,13 @@ button, input, select {
     font-size: var(--fs-md);
 }
 
-/* Titres en Fraunces (serif chaleureuse), tout le reste en Instrument Sans */
+/* Titres en Bricolage Grotesque, ronde et grasse ; le reste en DM Sans */
 .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title,
 .player-title-info h2, .modal-title, .person-info h1, .timeline-title, .saga-name,
 .stat-num, .empty-state h3, .brand-logo {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: var(--lh-tight);
     text-wrap: balance;
 }

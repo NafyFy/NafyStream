@@ -153,6 +153,10 @@ Nafy.App = {
         const year = (item.release_date || item.first_air_date || '').substring(0, 4);
         const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
 
+        const hero = document.querySelector('.tonight');
+        const bg = item.backdrop_path || item.poster_path;
+        hero.style.setProperty('--tonight-bg', bg ? `url('${Nafy.Config.TMDB_BACKDROP_BASE}${bg}')` : 'none');
+
         const poster = document.getElementById('tonightPoster');
         poster.src = item.poster_path ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}` : '';
         document.getElementById('tonightPickLabel').textContent = label;

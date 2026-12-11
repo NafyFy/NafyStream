@@ -8,13 +8,20 @@
     }
 }
 
-/* Tablette : la phrase "Ce soir" passe au-dessus du titre proposé */
+/* Tablette et mobile : bandeau moins haut, image plus couverte pour lire le texte */
 @media (max-width: 900px) {
     .tonight {
-        grid-template-columns: 1fr;
-        gap: var(--space-5);
+        min-height: 0;
         padding-top: var(--space-6);
+        padding-bottom: var(--space-6);
+        padding-inline: calc(50vw - 50% + 16px);
+        background-position: center top;
+        background-size: auto 62%;
     }
+    .tonight::before {
+        background: linear-gradient(0deg, var(--bg-base) 42%, color-mix(in srgb, var(--bg-base) 55%, transparent) 70%, color-mix(in srgb, var(--bg-base) 75%, transparent) 100%);
+    }
+    .tonight-pick { padding-top: 120px; }
 }
 
 /* Écrans moyens : la barre de recherche ne tient plus à côté du menu, elle passe dans le tiroir */
@@ -55,14 +62,6 @@
         gap: 16px;
     }
 
-    .tonight-pick {
-        padding: var(--space-4);
-        gap: var(--space-4);
-        min-height: 0;
-    }
-    .tonight-poster {
-        width: 92px;
-    }
     .tonight-pick-overview {
         -webkit-line-clamp: 2;
     }
@@ -95,9 +94,8 @@
         gap: 30px;
     }
 
-    .top10-card {
-        flex: 0 0 125px;
-    }
+    .top10-poster-box { width: 105px; }
+    .top10-rank-number { font-size: 110px; -webkit-text-stroke-width: 2px; margin-right: -14px; }
 }
 
 /* Fiche : jaquette plus petite, titre lisible sur téléphone */

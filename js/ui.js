@@ -89,8 +89,8 @@ Nafy.UI = {
         card.setAttribute('aria-label', `N° ${rank} : ${title}`);
 
         card.innerHTML = `
-            <span class="top10-poster-box">${this.posterHtml(item, title)}</span>
             <span class="top10-rank-number" aria-hidden="true">${rank}</span>
+            <span class="top10-poster-box">${this.posterHtml(item, title)}</span>
         `;
 
         card.onclick = () => this.openInfoModal(item.id, isTv ? 'tv' : 'movie');

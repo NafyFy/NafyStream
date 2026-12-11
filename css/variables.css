@@ -15,10 +15,6 @@
     --bg-glass-strong: rgba(23, 18, 28, 0.97);
 
     /* L'étagère */
-    --shelf: #3a2c33;            /* planche */
-    --shelf-edge: #5a4448;       /* chant de la planche, éclairé */
-    --label: #efe2c4;            /* étiquette papier */
-    --label-ink: #2a2027;        /* texte sur étiquette (12:1) */
 
     /* Couleur du thème (violet par défaut) */
     --primary: #a585ff;
@@ -65,10 +61,10 @@
     --space-7: 48px;
 
     /* Rayons : boîtiers presque carrés, seules les étiquettes sont en pastille */
-    --radius-xs: 3px;
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
     --radius-full: 9999px;
 
     /* Échelle typographique (base 16px, rapport ~1.2) */
@@ -87,8 +83,8 @@
     --lh-body: 1.55;
 
     /* Typographie (2 familles) */
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-main: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-main: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
     /* Ombres : un objet posé, pas une lueur */
     --shadow-card: 0 6px 12px rgba(0, 0, 0, 0.45);
