@@ -506,7 +506,7 @@
     </main>
 
     <!-- ================= BARRE DE NAVIGATION BASSE (MOBILE APP STYLE) ================= -->
-    <nav class="bottom-nav-bar">
+    <nav id="bottomNav" class="bottom-nav-bar">
         <button class="bottom-nav-item active" data-target="home" onclick="Nafy.Router.navigate('home')">
             <i class="fa-solid fa-house"></i>
             <span>Accueil</span>
@@ -535,7 +535,7 @@
     </nav>
 
     <!-- ================= MODAL D'INFORMATIONS ÉTENDU ================= -->
-    <div id="infoModal" class="modal-overlay" style="display: none;" onclick="if(event.target.id==='infoModal') Nafy.UI.closeInfoModal()">
+    <div id="infoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;" onclick="if(event.target.id==='infoModal') Nafy.UI.closeInfoModal()">
         <div class="modal-dialog">
             <button class="modal-close-btn" onclick="Nafy.UI.closeInfoModal()" title="Fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="modal-banner" id="modalBanner">
@@ -630,9 +630,9 @@
     </div>
 
     <!-- ================= MODAL PARAMÈTRES, STATISTIQUES & THÈMES ================= -->
-    <div id="settingsModal" class="modal-overlay" style="display: none;" onclick="if(event.target.id==='settingsModal') Nafy.UI.closeSettingsModal()">
+    <div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Réglages" style="display: none;" onclick="if(event.target.id==='settingsModal') Nafy.UI.closeSettingsModal()">
         <div class="modal-dialog" style="max-width: 580px;">
-            <button class="modal-close-btn" onclick="Nafy.UI.closeSettingsModal()"><i class="fa-solid fa-xmark"></i></button>
+            <button class="modal-close-btn" onclick="Nafy.UI.closeSettingsModal()" title="Fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div style="padding: 24px 30px; border-bottom: 1px solid var(--border-subtle);">
                 <h2 style="font-size:1.35rem; font-weight:700;">Réglages</h2>
             </div>
@@ -695,7 +695,7 @@
     </div>
 
     <!-- Footer moderne -->
-    <footer class="main-footer">
+    <footer id="mainFooter" class="main-footer">
         <div class="footer-container">
             <div class="footer-brand">
                 <div class="brand-logo">

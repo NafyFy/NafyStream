@@ -229,8 +229,7 @@ Nafy.UI = {
     async openInfoModal(id, mediaType = 'movie') {
         const modal = document.getElementById('infoModal');
         if (!modal) return;
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
+        this.showDialog(modal);
         const requestId = this.modalRequestId = (this.modalRequestId || 0) + 1;
         document.querySelectorAll('.modal-saga-link').forEach(el => el.remove());
 
@@ -379,10 +378,29 @@ Nafy.UI = {
         }
     },
 
+    // Fenêtre ouverte : le reste de la page est inerte (Tab reste dedans), le focus revient ensuite où il était
+    showDialog(modal) {
+        if (modal.style.display !== 'flex') this.lastFocus = document.activeElement;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        for (const id of this.PAGE_PARTS) document.getElementById(id)?.setAttribute('inert', '');
+        modal.querySelector('.modal-close-btn')?.focus();
+    },
+
+    hideDialog(modal) {
+        if (!modal || modal.style.display === 'none') return;
+        modal.style.display = 'none';
+        if (document.querySelector('.modal-overlay[style*="flex"]')) return;
+        document.body.style.overflow = '';
+        for (const id of this.PAGE_PARTS) document.getElementById(id)?.removeAttribute('inert');
+        this.lastFocus?.focus?.();
+    },
+
+    PAGE_PARTS: ['main-header', 'main-content', 'bottomNav', 'mainFooter'],
+
     closeInfoModal() {
         const modal = document.getElementById('infoModal');
-        if (modal) modal.style.display = 'none';
-        document.body.style.overflow = '';
+        this.hideDialog(modal);
         const iframe = document.getElementById('modalTrailerIframe');
         if (iframe) iframe.src = '';
     },
@@ -414,14 +432,11 @@ Nafy.UI = {
         // Met à jour les stats en direct
         this.renderStatsDashboard();
 
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
+        this.showDialog(modal);
     },
 
     closeSettingsModal() {
-        const modal = document.getElementById('settingsModal');
-        if (modal) modal.style.display = 'none';
-        document.body.style.overflow = '';
+        this.hideDialog(document.getElementById('settingsModal'));
     },
 
     renderStatsDashboard() {
