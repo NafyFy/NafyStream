@@ -11,7 +11,7 @@
     <!-- Typographie moderne & Icônes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Feuilles de style modulaires -->
@@ -88,8 +88,6 @@
                         <span id="heroYearBadge" class="hero-meta-item">2026</span>
                         <span class="hero-meta-dot">•</span>
                         <span id="heroRatingBadge" class="hero-meta-rating"><i class="fa-solid fa-star"></i> 8.5</span>
-                        <span class="hero-meta-dot">•</span>
-                        <span class="hero-meta-quality">4K Ultra HD</span>
                     </div>
                     <h1 id="heroTitle" class="hero-title">Chargement des nouveautés...</h1>
                     <div id="heroGenres" class="hero-genres"></div>
@@ -478,6 +476,10 @@
             <!-- Cadre de lecture Cinéma 16:9 -->
             <div class="player-theater-wrapper">
                 <div class="screen-container">
+                    <!-- Certains lecteurs (Frembed) bloquent leur propre plein écran : on passe le cadre entier en plein écran -->
+                    <button class="screen-fs-btn" onclick="Nafy.Player.toggleFullscreen()" title="Plein écran (F)" aria-label="Plein écran">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
                     <div id="player-container" class="player-iframe-box">
                         <div class="player-loader">
                             <div class="spinner"></div>
@@ -661,7 +663,7 @@
                 <div class="settings-group">
                     <div class="settings-label">Couleur d'accentuation</div>
                     <div class="theme-swatches">
-                        <button class="theme-swatch active" data-theme="red" style="background:#e50914;" onclick="Nafy.UI.setTheme('red')" title="Rouge Cinéma"></button>
+                        <button class="theme-swatch active" data-theme="red" style="background:#e0533d;" onclick="Nafy.UI.setTheme('red')" title="Rouge brique"></button>
                         <button class="theme-swatch" data-theme="blue" style="background:#0ea5e9;" onclick="Nafy.UI.setTheme('blue')" title="Bleu Cyber"></button>
                         <button class="theme-swatch" data-theme="gold" style="background:#eab308;" onclick="Nafy.UI.setTheme('gold')" title="Or Prestige"></button>
                         <button class="theme-swatch" data-theme="purple" style="background:#8b5cf6;" onclick="Nafy.UI.setTheme('purple')" title="Violet Néo"></button>

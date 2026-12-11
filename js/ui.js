@@ -41,8 +41,8 @@ Nafy.UI = {
             ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}`
             : 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=500&auto=format&fit=crop&q=60';
 
-        const isSaved = Nafy.Storage.isInWatchlist(item.id);
-        const userRating = Nafy.Storage.getRating(item.id);
+        const isSaved = Nafy.Storage.isInWatchlist(item.id, mediaType);
+        const userRating = Nafy.Storage.getRating(item.id, mediaType);
 
         card.innerHTML = `
             <div class="card-poster-wrapper">
@@ -102,7 +102,7 @@ Nafy.UI = {
 
         card.innerHTML = `
             <div class="resume-thumb" style="background-image: url('${bgUrl}');">
-                <button class="resume-remove-btn" title="Supprimer de l'historique" onclick="event.stopPropagation(); Nafy.UI.handleRemoveResume(${item.id})">
+                <button class="resume-remove-btn" title="Supprimer de l'historique" onclick="event.stopPropagation(); Nafy.UI.handleRemoveResume(${item.id}, '${item.media_type === 'tv' ? 'tv' : 'movie'}')">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <div class="resume-progress-bar"><div class="resume-progress-fill"></div></div>
@@ -168,18 +168,18 @@ Nafy.UI = {
         }
     },
 
-    handleRemoveResume(id) {
-        Nafy.Storage.removeFromHistory(id);
+    handleRemoveResume(id, mediaType) {
+        Nafy.Storage.removeFromHistory(id, mediaType);
         Nafy.App.renderResumeRow();
         this.showToast("Titre retiré de l'historique", 'fa-trash-can');
     },
 
     // ================= SYSTÈME DE NOTATION PERSONNELLE =================
-    renderStarRating(containerId, mediaId, mediaData) {
+    renderStarRating(containerId, mediaId, mediaData, mediaType = 'movie') {
         const container = document.getElementById(containerId);
         if (!container) return;
 
-        const currentRating = Nafy.Storage.getRating(mediaId);
+        const currentRating = Nafy.Storage.getRating(mediaId, mediaType);
 
         container.innerHTML = `
             <div class="star-rating-widget">
@@ -200,8 +200,8 @@ Nafy.UI = {
             btn.onclick = () => {
                 const starVal = parseInt(btn.dataset.star, 10);
                 const newRating = starVal === currentRating ? 0 : starVal;
-                Nafy.Storage.setRating(mediaId, newRating, mediaData);
-                this.renderStarRating(containerId, mediaId, mediaData);
+                Nafy.Storage.setRating(mediaId, newRating, mediaData, mediaType);
+                this.renderStarRating(containerId, mediaId, mediaData, mediaType);
                 this.showToast(newRating > 0 ? `Noté ${newRating}/5 étoiles !` : 'Note retirée', 'fa-star');
             };
         });
@@ -253,6 +253,8 @@ Nafy.UI = {
         if (!modal) return;
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        const requestId = this.modalRequestId = (this.modalRequestId || 0) + 1;
+        document.querySelectorAll('.modal-saga-link').forEach(el => el.remove());
 
         this.switchModalTab('synopsis');
 
@@ -267,6 +269,7 @@ Nafy.UI = {
 
         try {
             const data = await Nafy.Api.getDetails(id, mediaType);
+            if (requestId !== this.modalRequestId) return; // un autre titre a été ouvert entre-temps
             const title = data.title || data.name;
             const year = (data.release_date || data.first_air_date || '—').substring(0, 4);
             const rating = data.vote_average ? data.vote_average.toFixed(1) : '—';
@@ -290,7 +293,7 @@ Nafy.UI = {
             document.getElementById('modalStatus').textContent = data.status || 'Disponible';
 
             // Notation personnelle dans la modale
-            this.renderStarRating('modalStarRatingBox', id, data);
+            this.renderStarRating('modalStarRatingBox', id, data, mediaType);
 
             // Genres
             const genresList = document.getElementById('modalGenresList');
@@ -322,7 +325,7 @@ Nafy.UI = {
                 data.credits.cast.slice(0, 10).forEach(actor => {
                     const chip = document.createElement('button');
                     chip.className = 'cast-chip clickable';
-                    chip.innerHTML = `${actor.name} <span class="cast-role">${actor.character ? `(${actor.character})` : ''}</span>`;
+                    chip.innerHTML = `${this.escapeHtml(actor.name)} <span class="cast-role">${actor.character ? `(${this.escapeHtml(actor.character)})` : ''}</span>`;
                     chip.onclick = () => {
                         this.closeInfoModal();
                         Nafy.Router.navigate(`person/${actor.id}/${encodeURIComponent(actor.name)}`);
@@ -361,7 +364,7 @@ Nafy.UI = {
                     const pill = document.createElement('span');
                     pill.className = 'genre-tag-item';
                     pill.style.background = 'rgba(255,255,255,0.12)';
-                    pill.innerHTML = `<i class="fa-solid fa-play" style="font-size:0.75rem; margin-right:4px;"></i> ${p.provider_name}`;
+                    pill.innerHTML = `<i class="fa-solid fa-play" style="font-size:0.75rem; margin-right:4px;"></i> ${this.escapeHtml(p.provider_name)}`;
                     provContainer.appendChild(pill);
                 });
             } else {
@@ -388,10 +391,10 @@ Nafy.UI = {
             };
 
             const bookmarkBtn = document.getElementById('modalBookmarkBtn');
-            this.updateBookmarkButton(bookmarkBtn, id);
+            this.updateBookmarkButton(bookmarkBtn, id, mediaType);
             bookmarkBtn.onclick = () => {
                 Nafy.Storage.toggleWatchlist(data, mediaType);
-                this.updateBookmarkButton(bookmarkBtn, id);
+                this.updateBookmarkButton(bookmarkBtn, id, mediaType);
             };
 
         } catch (err) {
@@ -418,9 +421,9 @@ Nafy.UI = {
         });
     },
 
-    updateBookmarkButton(btn, id) {
+    updateBookmarkButton(btn, id, mediaType = 'movie') {
         if (!btn) return;
-        const isSaved = Nafy.Storage.isInWatchlist(id);
+        const isSaved = Nafy.Storage.isInWatchlist(id, mediaType);
         btn.innerHTML = `<i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i> ${isSaved ? 'Dans Ma Liste' : 'Ma Liste'}`;
         if (isSaved) btn.classList.add('btn-primary');
         else btn.classList.remove('btn-primary');

@@ -43,14 +43,14 @@ Nafy.Player = {
             if (preferredAudio === 'vf') {
                 return {
                     serverId: 'frembed',
-                    title: 'Serveur 1 (Frembed VF/VOST)',
+                    title: Nafy.Config.SERVERS.frembed.name,
                     reason: 'Le plus fluide pour les Animés avec doublage en français intégral.',
                     badge: '⭐ Recommandé Anime VF'
                 };
             } else {
                 return {
                     serverId: 'multiembed',
-                    title: 'Serveur 4 (MultiEmbed)',
+                    title: Nafy.Config.SERVERS.multiembed.name,
                     reason: 'Idéal pour les Animés en VOSTFR avec voix japonaises et sous-titres FR.',
                     badge: '⭐ Recommandé Anime VOSTFR'
                 };
@@ -61,14 +61,14 @@ Nafy.Player = {
             if (preferredAudio === 'vf') {
                 return {
                     serverId: 'frembed',
-                    title: 'Serveur 1 (Frembed VF/VOST)',
+                    title: Nafy.Config.SERVERS.frembed.name,
                     reason: 'Le meilleur pour les Séries en VF : pistes françaises natives et chargement sans latence.',
                     badge: '⭐ Recommandé Séries VF'
                 };
             } else {
                 return {
                     serverId: 'vidlink',
-                    title: 'Serveur 2 (VidLink HD)',
+                    title: Nafy.Config.SERVERS.vidlink.name,
                     reason: 'Le meilleur pour les Séries en VOSTFR : qualité 1080p, enchaînement direct d\'épisodes et sous-titres FR.',
                     badge: '⭐ Recommandé Séries 1080p'
                 };
@@ -79,14 +79,14 @@ Nafy.Player = {
         if (preferredAudio === 'vf') {
             return {
                 serverId: 'frembed',
-                title: 'Serveur 1 (Frembed VF/VOST)',
+                title: Nafy.Config.SERVERS.frembed.name,
                 reason: 'Recommandé pour les Films en VF : grande stabilité, audio doublé en français et flux HD.',
                 badge: '⭐ Recommandé Film VF'
             };
         } else {
             return {
                 serverId: 'vidlink',
-                title: 'Serveur 2 (VidLink HD)',
+                title: Nafy.Config.SERVERS.vidlink.name,
                 reason: 'Recommandé pour les Films en VOSTFR : débit 1080p élevé et sous-titres français intégrés.',
                 badge: '⭐ Recommandé Film VOSTFR'
             };
@@ -161,6 +161,8 @@ Nafy.Player = {
         document.addEventListener('keydown', (e) => {
             // Ignore si l'utilisateur est en train de taper dans un champ de recherche ou un input
             if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+            // Laisse passer Ctrl+F, Ctrl+P, etc. au navigateur
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
 
             // Raccourcis uniquement actifs quand la vue lecteur est affichée
             if (Nafy.Router.currentRoute === 'player') {
@@ -248,11 +250,11 @@ Nafy.Player = {
             this.currentDetails = data;
 
             // Ajoute automatiquement à l'historique
-            Nafy.Storage.addToHistory(data, this.currentSeason, this.currentEpisode);
+            Nafy.Storage.addToHistory(data, this.currentSeason, this.currentEpisode, mediaType);
 
             // Mise à jour de l'entête du lecteur
             const title = data.title || data.name;
-            const year = (data.release_date || data.first_air_date || '2026').substring(0, 4);
+            const year = (data.release_date || data.first_air_date || '—').substring(0, 4);
             
             document.getElementById('playerMediaTitle').textContent = title;
             document.getElementById('playerMediaYear').textContent = year;
@@ -265,7 +267,7 @@ Nafy.Player = {
                     : 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=500&auto=format&fit=crop&q=60';
             }
 
-            document.getElementById('playerDetailRating').innerHTML = `<i class="fa-solid fa-star"></i> ${data.vote_average ? data.vote_average.toFixed(1) : '8.0'}`;
+            document.getElementById('playerDetailRating').innerHTML = `<i class="fa-solid fa-star"></i> ${data.vote_average ? data.vote_average.toFixed(1) : '—'}`;
             document.getElementById('playerDetailRuntime').textContent = data.runtime ? `${Math.floor(data.runtime / 60)}h ${data.runtime % 60}m` : (data.number_of_seasons ? `${data.number_of_seasons} Saison(s)` : 'HD');
             document.getElementById('playerDetailRelease').textContent = year;
             document.getElementById('playerDetailOverview').textContent = data.overview || 'Bon visionnage sur Nafy Stream !';
@@ -285,15 +287,15 @@ Nafy.Player = {
             }
 
             // Système d'étoiles personnelles sous le lecteur
-            Nafy.UI.renderStarRating('playerStarRatingBox', id, data);
+            Nafy.UI.renderStarRating('playerStarRatingBox', id, data, mediaType);
 
             // Bouton bookmark
             const bookmarkBtn = document.getElementById('playerBookmarkBtn');
             if (bookmarkBtn) {
-                Nafy.UI.updateBookmarkButton(bookmarkBtn, id);
+                Nafy.UI.updateBookmarkButton(bookmarkBtn, id, mediaType);
                 bookmarkBtn.onclick = () => {
                     Nafy.Storage.toggleWatchlist(data, mediaType);
-                    Nafy.UI.updateBookmarkButton(bookmarkBtn, id);
+                    Nafy.UI.updateBookmarkButton(bookmarkBtn, id, mediaType);
                 };
             }
 
@@ -333,7 +335,7 @@ Nafy.Player = {
             console.error("Erreur chargement lecteur :", err);
             const container = document.getElementById('player-container');
             if (container) {
-                container.innerHTML = `<div class="player-loader"><p style="color:#e50914;">Erreur de chargement du flux vidéo.</p></div>`;
+                container.innerHTML = `<div class="player-loader"><p style="color:var(--primary);">Erreur de chargement du flux vidéo.</p></div>`;
             }
         }
     },
@@ -343,6 +345,11 @@ Nafy.Player = {
             ? `watch/tv/${this.currentId}/${this.currentSeason}/${this.currentEpisode}`
             : `watch/movie/${this.currentId}`;
         history.replaceState(null, '', `#${hash}`);
+
+        // Mémorise l'épisode en cours pour "Reprendre la lecture"
+        if (this.currentDetails && String(this.currentDetails.id) === String(this.currentId)) {
+            Nafy.Storage.addToHistory(this.currentDetails, this.currentSeason, this.currentEpisode, this.currentMediaType);
+        }
     },
 
     setupSeasonDropdown(seasons) {
@@ -504,6 +511,7 @@ Nafy.Player = {
         }
 
         setTimeout(() => {
+            if (Nafy.Router.currentRoute !== 'player') return; // l'utilisateur est déjà parti
             container.innerHTML = `
                 <iframe 
                     src="${url}" 

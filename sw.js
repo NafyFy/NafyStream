@@ -2,7 +2,7 @@
  * NAFY STREAM — SERVICE WORKER PWA (CACHE OFFLINE & ACCÉLÉRATION)
  */
 
-const CACHE_NAME = 'nafy-stream-v2.6';
+const CACHE_NAME = 'nafy-stream-v2.8';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -26,7 +26,8 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
+            // cache: 'reload' évite de pré-remplir avec une vieille copie du cache HTTP
+            return cache.addAll(ASSETS_TO_CACHE.map(url => new Request(url, { cache: 'reload' }))).catch((err) => {
                 console.warn('Certains assets statiques n\'ont pas pu être pré-mis en cache :', err);
             });
         }).then(() => self.skipWaiting())
@@ -57,19 +58,9 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Requêtes vers l'API TMDB : réseau d'abord avec fallback cache si hors-ligne
-    if (url.hostname.includes('themoviedb.org')) {
-        event.respondWith(
-            fetch(event.request)
-                .then((response) => {
-                    if (response && response.status === 200) {
-                        const copy = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                    }
-                    return response;
-                })
-                .catch(() => caches.match(event.request))
-        );
+    // Seuls les fichiers du site sont mis en cache : les réponses TMDB et les images
+    // externes rempliraient le stockage sans limite (l'app garde déjà TMDB en mémoire)
+    if (url.origin !== self.location.origin) {
         return;
     }
 

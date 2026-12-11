@@ -4,19 +4,19 @@
 
 :root {
     /* Palette sombre premium */
-    --bg-base: #090a0f;
-    --bg-surface: #12141c;
-    --bg-card: #181b26;
-    --bg-card-hover: #202434;
-    --bg-elevated: #262a3a;
-    --bg-glass: rgba(18, 20, 28, 0.82);
-    --bg-glass-strong: rgba(14, 16, 24, 0.94);
+    --bg-base: #0f0e0d;
+    --bg-surface: #171615;
+    --bg-card: #1d1c1a;
+    --bg-card-hover: #262421;
+    --bg-elevated: #2d2b28;
+    --bg-glass: rgba(20, 19, 18, 0.9);
+    --bg-glass-strong: rgba(15, 14, 13, 0.96);
 
     /* Thème actif (Défaut : Rouge Cinéma) */
-    --primary: #e50914;
-    --primary-hover: #f40612;
-    --primary-glow: rgba(229, 9, 20, 0.45);
-    --primary-light: rgba(229, 9, 20, 0.15);
+    --primary: #e0533d;
+    --primary-hover: #ea6650;
+    --primary-glow: rgba(224, 83, 61, 0.2);
+    --primary-light: rgba(224, 83, 61, 0.14);
 
     /* Accents secondaires */
     --accent-gold: #f5c518;
@@ -25,26 +25,27 @@
     --accent-green: #22c55e;
 
     /* Typographie */
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --text-dim: #64748b;
-    --text-inverse: #090a0f;
+    --text-main: #f1ede6;
+    --text-muted: #a8a197;
+    --text-dim: #6f6a62;
+    --text-inverse: #0f0e0d;
 
     /* Bordures & Ombres */
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-light: rgba(255, 255, 255, 0.16);
+    --border-subtle: rgba(255, 240, 220, 0.07);
+    --border-light: rgba(255, 240, 220, 0.14);
     --border-focus: var(--primary);
     
     --radius-xs: 4px;
     --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 18px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
     --radius-full: 9999px;
 
-    --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-main: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     
     --shadow-card: 0 10px 24px -4px rgba(0, 0, 0, 0.6);
-    --shadow-hover: 0 18px 36px -6px rgba(0, 0, 0, 0.8), 0 0 24px var(--primary-glow);
+    --shadow-hover: 0 14px 28px -8px rgba(0, 0, 0, 0.7);
     --shadow-modal: 0 25px 60px -10px rgba(0, 0, 0, 0.95);
 
     --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);

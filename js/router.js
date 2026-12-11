@@ -115,6 +115,11 @@ Nafy.Router = {
     },
 
     setSection(sectionId) {
+        // Quitter le lecteur décharge la vidéo, sinon le son continue en arrière-plan
+        if (this.currentRoute === 'player' && sectionId !== 'player') {
+            const playerBox = document.getElementById('player-container');
+            if (playerBox) playerBox.innerHTML = '';
+        }
         if (this.currentRoute !== sectionId && this.currentRoute !== 'player') {
             this.previousRoute = this.currentRoute;
         }

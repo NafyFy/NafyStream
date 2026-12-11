@@ -125,8 +125,8 @@ Nafy.App = {
             const item = data.results.find(m => m.backdrop_path && (m.title || m.name)) || data.results[0];
             const isTv = item.media_type === 'tv' || (!item.title && item.name);
             const title = item.title || item.name;
-            const year = (item.release_date || item.first_air_date || '2026').substring(0, 4);
-            const rating = item.vote_average ? item.vote_average.toFixed(1) : '8.0';
+            const year = (item.release_date || item.first_air_date || '—').substring(0, 4);
+            const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
 
             const backdropEl = document.getElementById('heroBackdrop');
             if (backdropEl && item.backdrop_path) {
@@ -160,10 +160,11 @@ Nafy.App = {
             };
 
             const bookmarkBtn = document.getElementById('heroBookmarkBtn');
-            Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id);
+            const heroType = isTv ? 'tv' : 'movie';
+            Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id, heroType);
             bookmarkBtn.onclick = () => {
-                Nafy.Storage.toggleWatchlist(item, isTv ? 'tv' : 'movie');
-                Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id);
+                Nafy.Storage.toggleWatchlist(item, heroType);
+                Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id, heroType);
             };
         } catch (e) {
             console.error("Erreur Hero :", e);
@@ -257,8 +258,8 @@ Nafy.App = {
         this.browseState.title = `Genre : ${genreName}`;
         this.browseState.page = 1;
 
-        document.getElementById('browseTitle').textContent = `Films & Séries — ${genreName}`;
-        document.getElementById('browseSubtitle').textContent = `Explorez les meilleurs titres du genre ${genreName}`;
+        document.getElementById('browseTitle').textContent = `Films — ${genreName}`;
+        document.getElementById('browseSubtitle').textContent = `Les films du genre ${genreName}`;
         document.getElementById('browseGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
 
         await this.fetchCatalog(true);
@@ -279,7 +280,9 @@ Nafy.App = {
     },
 
     async fetchCatalog(reset = false) {
-        if (this.browseState.isLoading) return;
+        // "Charger plus" attend la page en cours ; un nouveau catalogue ou filtre remplace l'ancienne requête
+        if (!reset && this.browseState.isLoading) return;
+        const requestId = this.browseState.requestId = (this.browseState.requestId || 0) + 1;
         this.browseState.isLoading = true;
 
         const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -294,15 +297,16 @@ Nafy.App = {
         } else if (type === 'tv') {
             fetchPromise = Nafy.Api.getPopularTv(page, sortBy, year, minRating);
         } else if (type === 'trending') {
-            fetchPromise = Nafy.Api.getTrending('all', 'week');
+            fetchPromise = Nafy.Api.getTrending('all', 'week', page);
         } else if (type === 'genre') {
             fetchPromise = Nafy.Api.getByGenre(genreId, 'movie', page, sortBy, year, minRating);
         } else if (type === 'provider') {
-            fetchPromise = Nafy.Api.getByProvider(providerId, 'movie', page);
+            fetchPromise = Nafy.Api.getByProvider(providerId, 'movie', page, sortBy, year, minRating);
         }
 
         try {
             const data = await fetchPromise;
+            if (requestId !== this.browseState.requestId) return; // réponse périmée
             this.browseState.totalPages = data.total_pages || 1;
             const grid = document.getElementById('browseGrid');
 
@@ -326,8 +330,10 @@ Nafy.App = {
         } catch (e) {
             console.error("Erreur catalogue :", e);
         } finally {
-            this.browseState.isLoading = false;
-            if (spinner) spinner.style.display = 'none';
+            if (requestId === this.browseState.requestId) {
+                this.browseState.isLoading = false;
+                if (spinner) spinner.style.display = 'none';
+            }
         }
     },
 
@@ -592,7 +598,8 @@ Nafy.App = {
         if (!val || val.trim().length === 0) return;
 
         this.searchState.debounceTimer = setTimeout(() => {
-            Nafy.Router.navigate(`search/${encodeURIComponent(val.trim())}`);
+            // Pendant la frappe on remplace l'entrée d'historique au lieu d'en empiler une par pause
+            Nafy.Router.navigate(`search/${encodeURIComponent(val.trim())}`, Nafy.Router.currentRoute === 'search');
         }, 320);
     },
 
@@ -608,18 +615,17 @@ Nafy.App = {
         const countLabel = document.getElementById('searchResultsCount');
         const grid = document.getElementById('searchResultsGrid');
 
-        Nafy.Storage.addRecentSearch(query);
-        Nafy.UI.renderRecentSearches();
 
         countLabel.textContent = 'Recherche en cours...';
         grid.innerHTML = Array(8).fill('<div class="skeleton-card"></div>').join('');
 
         try {
             const data = await Nafy.Api.searchMulti(query, 1);
+            if (query !== this.searchState.query) return; // une recherche plus récente a pris le relais
             this.searchState.results = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
             this.renderSearchResults();
         } catch (err) {
-            grid.innerHTML = '<p style="color: #e50914; grid-column: 1/-1; text-align: center;">Erreur lors de la recherche.</p>';
+            grid.innerHTML = '<p style="color: var(--primary); grid-column: 1/-1; text-align: center;">Erreur lors de la recherche.</p>';
         }
     },
 

@@ -4,8 +4,8 @@
   "description": "Films & Séries en Streaming HD",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#090a0f",
-  "theme_color": "#e50914",
+  "background_color": "#0f0e0d",
+  "theme_color": "#e0533d",
   "icons": [
     {
       "src": "favicon.png",

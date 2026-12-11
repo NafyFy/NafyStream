@@ -36,8 +36,8 @@ Nafy.Api = {
     },
 
     // Tendances
-    getTrending(mediaType = 'all', timeWindow = 'week') {
-        return this.fetchJson(`/trending/${mediaType}/${timeWindow}`);
+    getTrending(mediaType = 'all', timeWindow = 'week', page = 1) {
+        return this.fetchJson(`/trending/${mediaType}/${timeWindow}`, { page });
     },
 
     // Films populaires & mieux notés avec filtres avancés (année, note minimale)
@@ -85,14 +85,17 @@ Nafy.Api = {
     },
 
     // Filtrage par plateforme (Netflix, Prime, Disney+, Canal+, etc.)
-    getByProvider(providerId, mediaType = 'movie', page = 1) {
+    getByProvider(providerId, mediaType = 'movie', page = 1, sort = 'popularity.desc', year = null, minRating = null) {
         const endpoint = mediaType === 'tv' ? '/discover/tv' : '/discover/movie';
-        return this.fetchJson(endpoint, {
+        const params = {
             with_watch_providers: providerId,
             watch_region: 'FR',
-            sort_by: 'popularity.desc',
+            sort_by: sort,
             page: page
-        });
+        };
+        if (year) params[mediaType === 'tv' ? 'first_air_date_year' : 'primary_release_year'] = year;
+        if (minRating) params['vote_average.gte'] = minRating;
+        return this.fetchJson(endpoint, params);
     },
 
     // Détails complets d'un titre (Bandes-annonces, Casting, Avis, External IDs, Plateformes)
@@ -145,7 +148,7 @@ Nafy.Api = {
     // Recherche multi-critères
     searchMulti(query, page = 1) {
         return this.fetchJson('/search/multi', {
-            query: encodeURIComponent(query),
+            query: query,
             page: page,
             include_adult: false
         });

@@ -15,7 +15,7 @@ Nafy.Config = {
     TMDB_BACKDROP_BASE: 'https://image.tmdb.org/t/p/original',
     TMDB_STILL_BASE: 'https://image.tmdb.org/t/p/w300',
 
-    // Domaine dynamique pour Frembed (mis à jour automatiquement si le domaine change)
+    // Domaine de Frembed : à changer ici si le site déménage (son API de domaine refuse les autres sites, CORS)
     FREMBED_DOMAIN: 'frembed.pics',
 
     // SERVEURS DE STREAMING INTÉGRÉS & SPÉCIALISATIONS (VF / VOSTFR / FILMS / SÉRIES / ANIME)
@@ -31,9 +31,20 @@ Nafy.Config = {
             getMovieUrl: (id) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/film.php?id=${id}`,
             getTvUrl: (id, imdbId, s, e) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/serie.php?id=${id}&sa=${s}&epi=${e}`
         },
+        moviez: {
+            id: 'moviez',
+            name: 'Serveur 2 (Moviez)',
+            badge: 'Secours VF',
+            icon: 'fa-circle-play',
+            specialty: 'Anime & Films VF',
+            tag: 'Secours Moviez',
+            bestFor: ['backup'],
+            getMovieUrl: (id) => `https://api.moviez.ac/${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://api.moviez.ac/serie/${id}/${s}/${e}`
+        },
         vidlink: {
             id: 'vidlink',
-            name: 'Serveur 2 (VidLink HD)',
+            name: 'Serveur 3 (VidLink HD)',
             badge: '1080p Multi-Subs',
             icon: 'fa-bolt',
             specialty: 'Séries & Master 1080p',
@@ -44,7 +55,7 @@ Nafy.Config = {
         },
         vidsrc: {
             id: 'vidsrc',
-            name: 'Serveur 3 (VidSrc VIP)',
+            name: 'Serveur 4 (VidSrc VIP)',
             badge: 'Lecteur VIP',
             icon: 'fa-crown',
             specialty: 'Flux International & 4K',
@@ -55,7 +66,7 @@ Nafy.Config = {
         },
         multiembed: {
             id: 'multiembed',
-            name: 'Serveur 4 (MultiEmbed)',
+            name: 'Serveur 5 (MultiEmbed)',
             badge: 'Multi-Langues',
             icon: 'fa-globe',
             specialty: 'Anime VOSTFR & Voix Jap',
@@ -66,7 +77,7 @@ Nafy.Config = {
         },
         twoembed: {
             id: 'twoembed',
-            name: 'Serveur 5 (2Embed)',
+            name: 'Serveur 6 (2Embed)',
             badge: 'Secours Rapide',
             icon: 'fa-film',
             specialty: 'Secours Universel',
@@ -77,7 +88,7 @@ Nafy.Config = {
         },
         embedsu: {
             id: 'embedsu',
-            name: 'Serveur 6 (Embed.su)',
+            name: 'Serveur 7 (Embed.su)',
             badge: 'Ultra Rapide',
             icon: 'fa-circle-play',
             specialty: 'Secours Rapide',
@@ -85,17 +96,6 @@ Nafy.Config = {
             bestFor: ['backup'],
             getMovieUrl: (id) => `https://embed.su/embed/movie/${id}`,
             getTvUrl: (id, imdbId, s, e) => `https://embed.su/embed/tv/${id}/${s}/${e}`
-        },
-        moviez: {
-            id: 'moviez',
-            name: 'Serveur 7 (Moviez)',
-            badge: 'Secours VF',
-            icon: 'fa-circle-play',
-            specialty: 'Anime & Films VF',
-            tag: 'Secours Moviez',
-            bestFor: ['backup'],
-            getMovieUrl: (id) => `https://api.moviez.ac/${id}`,
-            getTvUrl: (id, imdbId, s, e) => `https://api.moviez.ac/serie/${id}/${s}/${e}`
         }
     },
 
@@ -173,15 +173,3 @@ Nafy.Config = {
         { id: 2980, name: 'S.O.S. Fantômes (Ghostbusters)', category: 'animation', icon: 'fa-ghost', backdrop: 'https://image.tmdb.org/t/p/w780/guigdRPHN65fsgZHmvVvBOyiArf.jpg', count: 4 }
     ]
 };
-
-// Mise à jour automatique du domaine actif de Frembed
-if (typeof fetch === 'function') {
-    fetch('https://frembed.shop/api/domain')
-        .then(r => r.json())
-        .then(d => {
-            if (d && d.domain) {
-                Nafy.Config.FREMBED_DOMAIN = d.domain;
-            }
-        })
-        .catch(() => {});
-}

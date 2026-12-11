@@ -13,6 +13,15 @@ Nafy.Storage = {
         RECENT_SEARCHES: 'nafy_recent_searches'
     },
 
+    // Les films et les séries TMDB ont des numéros séparés : un même id peut désigner un film ET une série
+    isSame(item, id, mediaType) {
+        return String(item.id) === String(id) && (item.media_type || 'movie') === mediaType;
+    },
+
+    ratingKey(id, mediaType) {
+        return `${mediaType}:${id}`;
+    },
+
     // ================= WATCHLIST =================
     getWatchlist() {
         try {
@@ -32,14 +41,13 @@ Nafy.Storage = {
         }
     },
 
-    isInWatchlist(id) {
-        const list = this.getWatchlist();
-        return list.some(item => item.id === id);
+    isInWatchlist(id, mediaType = 'movie') {
+        return this.getWatchlist().some(item => this.isSame(item, id, mediaType));
     },
 
     toggleWatchlist(item, mediaType = 'movie') {
         const list = this.getWatchlist();
-        const index = list.findIndex(m => m.id === item.id);
+        const index = list.findIndex(m => this.isSame(m, item.id, mediaType));
         let added = false;
 
         if (index > -1) {
@@ -87,17 +95,18 @@ Nafy.Storage = {
         }
     },
 
-    addToHistory(mediaData, season = 1, episode = 1) {
+    addToHistory(mediaData, season = 1, episode = 1, mediaType = null) {
         if (!mediaData || !mediaData.id) return;
+        const type = mediaType || mediaData.media_type || (mediaData.name ? 'tv' : 'movie');
         const history = this.getHistory();
-        const existingIndex = history.findIndex(h => h.id === mediaData.id);
+        const existingIndex = history.findIndex(h => this.isSame(h, mediaData.id, type));
 
         const entry = {
             id: mediaData.id,
             title: mediaData.title || mediaData.name,
             poster_path: mediaData.poster_path,
             backdrop_path: mediaData.backdrop_path,
-            media_type: mediaData.media_type || (mediaData.name ? 'tv' : 'movie'),
+            media_type: type,
             season: season,
             episode: episode,
             watchedAt: Date.now()
@@ -115,9 +124,9 @@ Nafy.Storage = {
         } catch (e) {}
     },
 
-    removeFromHistory(id) {
+    removeFromHistory(id, mediaType = 'movie') {
         let history = this.getHistory();
-        history = history.filter(h => h.id !== id);
+        history = history.filter(h => !this.isSame(h, id, mediaType));
         try {
             localStorage.setItem(this.KEYS.HISTORY, JSON.stringify(history));
         } catch (e) {}
@@ -162,22 +171,26 @@ Nafy.Storage = {
         }
     },
 
-    getRating(id) {
+    getRating(id, mediaType = 'movie') {
         const ratings = this.getRatings();
-        return ratings[id] ? ratings[id].rating : 0;
+        const entry = ratings[this.ratingKey(id, mediaType)]
+            || (ratings[id] && this.isSame(ratings[id], id, mediaType) ? ratings[id] : null); // ancien format (clé = id seul)
+        return entry ? entry.rating : 0;
     },
 
-    setRating(id, ratingNumber, mediaData = {}) {
+    setRating(id, ratingNumber, mediaData = {}, mediaType = 'movie') {
         const ratings = this.getRatings();
+        if (ratings[id] && this.isSame(ratings[id], id, mediaType)) delete ratings[id]; // migre l'ancien format
+        const key = this.ratingKey(id, mediaType);
         if (ratingNumber <= 0) {
-            delete ratings[id];
+            delete ratings[key];
         } else {
-            ratings[id] = {
+            ratings[key] = {
                 id,
                 rating: ratingNumber,
                 title: mediaData.title || mediaData.name || 'Titre',
                 poster_path: mediaData.poster_path || '',
-                media_type: mediaData.media_type || 'movie',
+                media_type: mediaType,
                 ratedAt: Date.now()
             };
         }

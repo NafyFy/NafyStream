@@ -207,3 +207,11 @@ button, input, select {
     color: var(--primary);
     font-size: 1.2rem;
 }
+
+/* Titres : une serif éditoriale plutôt qu'un gros sans-serif en 900 */
+.hero-title, .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title, .player-title-info h2 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+.row-title { font-weight: 500; }
