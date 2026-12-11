@@ -16,15 +16,15 @@ Nafy.Config = {
     TMDB_STILL_BASE: 'https://image.tmdb.org/t/p/w300',
 
     // Domaine de Frembed : à changer ici si le site déménage (son API de domaine refuse les autres sites, CORS)
-    FREMBED_DOMAIN: 'frembed.pics',
+    FREMBED_DOMAIN: 'frembed.rest', // adresse actuelle donnée par https://frembed.shop/api/domain (vérifié le 11/12/2026)
 
     // SERVEURS DE STREAMING INTÉGRÉS & SPÉCIALISATIONS (VF / VOSTFR / FILMS / SÉRIES / ANIME)
     SERVERS: {
         frembed: {
             id: 'frembed',
             name: 'Serveur 1 (Frembed VF/VOST)',
-            getMovieUrl: (id) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/film.php?id=${id}`,
-            getTvUrl: (id, imdbId, s, e) => `https://${Nafy.Config.FREMBED_DOMAIN || 'frembed.pics'}/api/serie.php?id=${id}&sa=${s}&epi=${e}`
+            getMovieUrl: (id) => `https://${Nafy.Config.FREMBED_DOMAIN}/api/film.php?id=${id}`,
+            getTvUrl: (id, imdbId, s, e) => `https://${Nafy.Config.FREMBED_DOMAIN}/api/serie.php?id=${id}&sa=${s}&epi=${e}`
         },
         moviez: {
             id: 'moviez',
