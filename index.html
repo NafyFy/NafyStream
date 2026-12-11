@@ -78,33 +78,40 @@
         <!-- ================= SECTION ACCUEIL ================= -->
         <section id="home-section" class="view-section active">
             
-            <!-- Hero Banner Dynamique -->
-            <div id="hero-banner" class="hero-banner">
-                <div class="hero-backdrop" id="heroBackdrop"></div>
-                <div class="hero-gradient-overlay"></div>
-                <div class="hero-content">
-                    <div class="hero-meta">
-                        <span id="heroTypeBadge" class="hero-meta-tag">FILM</span>
-                        <span id="heroYearBadge" class="hero-meta-item">2026</span>
-                        <span class="hero-meta-dot">•</span>
-                        <span id="heroRatingBadge" class="hero-meta-rating"><i class="fa-solid fa-star"></i> 8.5</span>
-                    </div>
-                    <h1 id="heroTitle" class="hero-title">Chargement des nouveautés...</h1>
-                    <div id="heroGenres" class="hero-genres"></div>
-                    <p id="heroOverview" class="hero-overview">Sélection des meilleurs titres en haute définition.</p>
-                    <div class="hero-actions">
-                        <button id="heroPlayBtn" class="btn btn-hero-primary">
-                            <i class="fa-solid fa-play"></i> Regarder
-                        </button>
-                        <button id="heroInfoBtn" class="btn btn-hero-secondary">
-                            <i class="fa-solid fa-circle-info"></i> Plus d'infos
-                        </button>
-                        <button id="heroBookmarkBtn" class="btn btn-hero-icon" title="Ajouter à ma liste">
-                            <i class="fa-regular fa-bookmark"></i>
-                        </button>
-                    </div>
+            <!-- Ce soir on regarde… : on complète la phrase puis on tire au sort -->
+            <section class="tonight" aria-labelledby="tonightTitle">
+                <div class="tonight-ask">
+                    <h1 id="tonightTitle" class="tonight-title">
+                        Ce soir on regarde
+                        <span class="tonight-choice"><select id="tonightKind" class="tonight-select" aria-label="Type de programme">
+                            <option value="movie">un film</option>
+                            <option value="tv">une série</option>
+                            <option value="anime">un animé</option>
+                        </select></span>
+                        en
+                        <span class="tonight-choice"><select id="tonightAudio" class="tonight-select" aria-label="Langue">
+                            <option value="vf">VF</option>
+                            <option value="vostfr">VOSTFR</option>
+                        </select></span>.
+                    </h1>
+                    <button id="tonightDrawBtn" class="btn btn-primary tonight-draw" type="button" onclick="Nafy.App.drawTonight()">
+                        <i class="fa-solid fa-shuffle" aria-hidden="true"></i> Tire-moi un truc
+                    </button>
                 </div>
-            </div>
+                <article id="tonightPick" class="tonight-pick" aria-live="polite">
+                    <img id="tonightPoster" class="tonight-poster" alt="" width="120" height="180">
+                    <div class="tonight-pick-body">
+                        <p id="tonightPickLabel" class="tonight-pick-label">Chargement…</p>
+                        <h2 id="tonightPickTitle" class="tonight-pick-title"></h2>
+                        <p id="tonightPickMeta" class="tonight-pick-meta"></p>
+                        <p id="tonightPickOverview" class="tonight-pick-overview"></p>
+                        <div class="tonight-pick-actions">
+                            <button id="tonightPlayBtn" class="btn btn-primary" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> Regarder</button>
+                            <button id="tonightInfoBtn" class="btn btn-secondary" type="button"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Infos</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
 
             <!-- Continuer la lecture (Historique persistant) -->
             <div id="resumeSection" class="resume-section" style="display:none;">

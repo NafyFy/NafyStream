@@ -129,14 +129,23 @@ Nafy.Api = {
     async getRandomTitle(mediaType = 'movie') {
         try {
             const randomPage = Math.floor(Math.random() * 5) + 1;
-            const endpoint = mediaType === 'tv' ? '/tv/top_rated' : '/movie/top_rated';
-            const data = await this.fetchJson(endpoint, { page: randomPage });
+            let data;
+            if (mediaType === 'anime') {
+                // Animés japonais bien notés (séries)
+                data = await this.fetchJson('/discover/tv', {
+                    with_genres: 16, with_original_language: 'ja',
+                    sort_by: 'vote_average.desc', 'vote_count.gte': 300, page: randomPage
+                });
+            } else {
+                const endpoint = mediaType === 'tv' ? '/tv/top_rated' : '/movie/top_rated';
+                data = await this.fetchJson(endpoint, { page: randomPage });
+            }
             if (data.results && data.results.length > 0) {
                 const randomIndex = Math.floor(Math.random() * data.results.length);
                 const item = data.results[randomIndex];
                 return {
                     ...item,
-                    media_type: mediaType
+                    media_type: mediaType === 'anime' ? 'tv' : mediaType
                 };
             }
         } catch (e) {

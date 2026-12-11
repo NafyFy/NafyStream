@@ -177,138 +177,129 @@
 #main-content {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 0 24px 60px;
+    padding: 0 clamp(16px, 4vw, 48px) var(--space-7);
 }
 
-.hero-banner {
-    position: relative;
-    min-height: 520px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin: 20px 0 35px;
-    display: flex;
-    align-items: flex-end;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    border: 1px solid var(--border-subtle);
-}
-
-.hero-backdrop {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    transition: opacity 0.5s ease-in-out;
-}
-
-.hero-gradient-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(23, 18, 28, 0.1) 0%,
-        rgba(23, 18, 28, 0.6) 50%,
-        rgba(23, 18, 28, 0.96) 92%,
-        var(--bg-base) 100%
-    ),
-    linear-gradient(
-        90deg,
-        rgba(23, 18, 28, 0.96) 0%,
-        rgba(23, 18, 28, 0.8) 45%,
-        transparent 80%
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 48px;
-    max-width: 680px;
-}
-
-.hero-meta {
-    display: flex;
+/* ================= CE SOIR ON REGARDE… ================= */
+.tonight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-6);
     align-items: center;
-    gap: 8px;
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    font-weight: 600;
+    padding: var(--space-7) 0 var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
-.hero-meta-tag {
-    background: rgba(244, 237, 228, 0.12);
-    color: var(--text-main);
-    padding: 2px 7px;
-    border-radius: 3px;
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-}
-
-.hero-meta-dot {
-    color: var(--text-dim);
-    font-size: var(--fs-2xs);
-}
-
-.hero-meta-rating {
-    color: var(--accent-gold);
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.hero-meta-quality {
-    border: 1px solid rgba(244, 237, 228, 0.28);
-    padding: 1px 6px;
-    border-radius: 3px;
-    font-size: var(--fs-2xs);
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.hero-title {
+.tonight-title {
+    font-family: var(--font-display);
     font-size: var(--fs-3xl);
     font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 12px;
+    line-height: 1.25;
+    text-wrap: pretty;
+}
+
+/* Chaque choix de la phrase : souligné, avec une petite flèche */
+.tonight-choice {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.tonight-choice::after {
+    content: '';
+    position: absolute;
+    right: 0.16em;
+    top: 0.42em;
+    width: 0.2em;
+    height: 0.2em;
+    border-right: 0.07em solid var(--primary);
+    border-bottom: 0.07em solid var(--primary);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+.tonight-select {
+    appearance: none;
+    -webkit-appearance: none;
+    field-sizing: content; /* la largeur suit l'option choisie */
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid var(--primary);
+    color: var(--primary);
+    font: inherit;
+    padding: 0 0.65em 0 0.1em;
+    cursor: pointer;
+}
+.tonight-select:hover { color: var(--primary-hover); }
+.tonight-select option {
+    background: var(--bg-card);
     color: var(--text-main);
-    letter-spacing: -0.02em;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    font: var(--fs-base) var(--font-main);
 }
 
-.hero-genres {
+.tonight-draw {
+    margin-top: var(--space-5);
+    padding: 12px 20px;
+}
+
+.tonight-pick {
     display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: flex-start;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    min-height: 228px;
 }
 
-.hero-genre-tag {
+.tonight-poster {
+    width: 120px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: var(--radius-xs);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+.tonight-poster:not([src]) { visibility: hidden; }
+
+.tonight-pick-body { min-width: 0; }
+
+.tonight-pick-label {
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+}
+
+.tonight-pick-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+    margin: var(--space-1) 0 var(--space-2);
+}
+
+.tonight-pick-meta {
     font-size: var(--fs-xs);
     color: var(--text-muted);
-    background: rgba(244, 237, 228, 0.06);
-    padding: 2px 8px;
-    border-radius: var(--radius-xs);
 }
 
-.hero-overview {
-    font-size: var(--fs-base);
-    line-height: 1.55;
+.tonight-pick-overview {
+    font-size: var(--fs-sm);
     color: var(--text-muted);
-    margin-bottom: 22px;
+    margin: var(--space-3) 0 var(--space-4);
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-.hero-actions {
+.tonight-pick-actions {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: var(--space-2);
 }
 
 .btn-hero-primary {
@@ -378,7 +369,7 @@
 
 /* ================= CONTINUER LA LECTURE (HISTORIQUE) ================= */
 .resume-section {
-    margin-bottom: 35px;
+    margin-bottom: var(--space-7);
 }
 
 .resume-card {
@@ -462,10 +453,8 @@
 .filter-bars-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 35px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-subtle);
+    gap: var(--space-2);
+    margin-bottom: var(--space-7);
 }
 
 .genre-pill-bar, .provider-pill-bar {
@@ -521,7 +510,7 @@
 .rows-container {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: var(--space-7);
 }
 
 .media-row {
@@ -532,16 +521,33 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-3);
 }
 
+/* Le titre de chaque rangée est une étiquette collée sur l'étagère */
 .row-title {
-    font-size: var(--fs-lg);
-    font-weight: 700;
-    color: var(--text-main);
-    display: flex;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    color: var(--label-ink);
+    background: var(--label);
+    padding: 4px 12px;
+    transform: rotate(-1deg);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    display: inline-flex;
     align-items: center;
     gap: 10px;
+}
+
+/* La planche, sous chaque rangée */
+.media-row .carousel-wrapper::after,
+.resume-section .carousel-wrapper::after {
+    content: '';
+    display: block;
+    height: 12px;
+    margin-top: -14px;
+    background: linear-gradient(var(--shelf-edge), var(--shelf) 3px);
+    border-radius: 2px;
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.45);
 }
 
 .row-icon {

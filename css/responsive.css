@@ -14,6 +14,15 @@
     }
 }
 
+/* Tablette : la phrase "Ce soir" passe au-dessus du titre proposé */
+@media (max-width: 900px) {
+    .tonight {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+        padding-top: var(--space-6);
+    }
+}
+
 /* Écrans moyens : la barre de recherche ne tient plus à côté du menu, elle passe dans le tiroir */
 @media (max-width: 1100px) {
     .nav-right > .search-bar-wrapper {
@@ -52,15 +61,15 @@
         gap: 16px;
     }
 
-    .hero-banner {
-        min-height: 440px;
-        margin: 12px 0 25px;
+    .tonight-pick {
+        padding: var(--space-4);
+        gap: var(--space-4);
+        min-height: 0;
     }
-    .hero-content {
-        padding: 20px;
+    .tonight-poster {
+        width: 92px;
     }
-    .hero-overview {
-        display: -webkit-box;
+    .tonight-pick-overview {
         -webkit-line-clamp: 2;
     }
 

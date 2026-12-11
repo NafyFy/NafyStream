@@ -107,7 +107,7 @@ Nafy.App = {
         if (this.homeRendered) return;
         this.homeRendered = true;
 
-        this.renderHero();
+        this.renderTonight();
         this.renderTop10();
         this.renderCarousel(() => Nafy.Api.getTrending('all', 'week'), 'trending-carousel');
         this.renderCarousel(() => Nafy.Api.getPopularMovies(1), 'movies-carousel', 'movie');
@@ -115,58 +115,55 @@ Nafy.App = {
         this.renderCarousel(() => Nafy.Api.getTopRatedMovies(1), 'toprated-carousel', 'movie');
     },
 
-    async renderHero() {
+    // ================= "CE SOIR ON REGARDE…" =================
+    async renderTonight() {
+        const audio = document.getElementById('tonightAudio');
+        if (audio) {
+            audio.value = Nafy.Storage.getPreferredAudio();
+            audio.onchange = () => {
+                Nafy.Storage.setPreferredAudio(audio.value);
+                Nafy.Player.preferredAudio = audio.value;
+            };
+        }
+
+        // En attendant un tirage, on montre le titre le plus regardé du jour
         try {
             const data = await Nafy.Api.getTrending('all', 'day');
-            if (!data.results || data.results.length === 0) return;
-            
-            const item = data.results.find(m => m.backdrop_path && (m.title || m.name)) || data.results[0];
-            const isTv = item.media_type === 'tv' || (!item.title && item.name);
-            const title = item.title || item.name;
-            const year = (item.release_date || item.first_air_date || '—').substring(0, 4);
-            const rating = item.vote_average ? item.vote_average.toFixed(1) : '—';
-
-            const backdropEl = document.getElementById('heroBackdrop');
-            if (backdropEl && item.backdrop_path) {
-                backdropEl.style.backgroundImage = `url('${Nafy.Config.TMDB_BACKDROP_BASE}${item.backdrop_path}')`;
-            }
-
-            document.getElementById('heroTitle').textContent = title;
-            document.getElementById('heroOverview').textContent = item.overview || "Découvrez ce titre incontournable disponible dès maintenant en haute définition.";
-            document.getElementById('heroTypeBadge').textContent = isTv ? 'SÉRIE' : 'FILM';
-            document.getElementById('heroRatingBadge').innerHTML = `<i class="fa-solid fa-star"></i> ${rating}`;
-            document.getElementById('heroYearBadge').textContent = year;
-
-            const genresEl = document.getElementById('heroGenres');
-            genresEl.innerHTML = '';
-            if (item.genre_ids) {
-                item.genre_ids.slice(0, 3).forEach(gid => {
-                    if (Nafy.Config.GENRES[gid]) {
-                        const span = document.createElement('span');
-                        span.className = 'hero-genre-tag';
-                        span.textContent = Nafy.Config.GENRES[gid];
-                        genresEl.appendChild(span);
-                    }
-                });
-            }
-
-            document.getElementById('heroPlayBtn').onclick = () => {
-                Nafy.Router.navigate(`watch/${isTv ? 'tv' : 'movie'}/${item.id}`);
-            };
-            document.getElementById('heroInfoBtn').onclick = () => {
-                Nafy.UI.openInfoModal(item.id, isTv ? 'tv' : 'movie');
-            };
-
-            const bookmarkBtn = document.getElementById('heroBookmarkBtn');
-            const heroType = isTv ? 'tv' : 'movie';
-            Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id, heroType);
-            bookmarkBtn.onclick = () => {
-                Nafy.Storage.toggleWatchlist(item, heroType);
-                Nafy.UI.updateBookmarkButton(bookmarkBtn, item.id, heroType);
-            };
+            const item = (data.results || []).find(m => m.poster_path && (m.media_type === 'movie' || m.media_type === 'tv'));
+            if (item) this.showTonightPick(item, "Le plus regardé aujourd'hui");
         } catch (e) {
-            console.error("Erreur Hero :", e);
+            console.error("Erreur Ce soir :", e);
         }
+    },
+
+    async drawTonight() {
+        const kind = document.getElementById('tonightKind').value;
+        const btn = document.getElementById('tonightDrawBtn');
+        btn.disabled = true;
+        const item = await Nafy.Api.getRandomTitle(kind);
+        btn.disabled = false;
+        if (!item) {
+            Nafy.UI.showToast('Le tirage a raté. Encore une fois ?', 'fa-circle-exclamation');
+            return;
+        }
+        this.showTonightPick(item, 'Tiré au sort pour toi');
+    },
+
+    showTonightPick(item, label) {
+        const mediaType = item.media_type === 'tv' ? 'tv' : 'movie';
+        const isAnime = item.original_language === 'ja' && (item.genre_ids || []).includes(16);
+        const typeLabel = isAnime ? 'Animé' : (mediaType === 'tv' ? 'Série' : 'Film');
+        const year = (item.release_date || item.first_air_date || '').substring(0, 4);
+        const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
+
+        const poster = document.getElementById('tonightPoster');
+        poster.src = item.poster_path ? `${Nafy.Config.TMDB_IMAGE_BASE}${item.poster_path}` : '';
+        document.getElementById('tonightPickLabel').textContent = label;
+        document.getElementById('tonightPickTitle').textContent = item.title || item.name;
+        document.getElementById('tonightPickMeta').textContent = [typeLabel, year, rating && `★ ${rating}`].filter(Boolean).join(' · ');
+        document.getElementById('tonightPickOverview').textContent = item.overview || '';
+        document.getElementById('tonightPlayBtn').onclick = () => Nafy.Router.navigate(`watch/${mediaType}/${item.id}`);
+        document.getElementById('tonightInfoBtn').onclick = () => Nafy.UI.openInfoModal(item.id, mediaType);
     },
 
     renderResumeRow() {

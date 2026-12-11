@@ -210,7 +210,7 @@ button, input, select {
 }
 
 /* Titres en Fraunces (serif chaleureuse), tout le reste en Instrument Sans */
-.hero-title, .section-title, .row-title, .sagas-spotlight-title, .collection-hero-title,
+.section-title, .row-title, .sagas-spotlight-title, .collection-hero-title,
 .player-title-info h2, .modal-title, .person-info h1, .timeline-title, .saga-name,
 .stat-num, .empty-state h3, .brand-logo {
     font-family: var(--font-display);
@@ -219,4 +219,3 @@ button, input, select {
     line-height: var(--lh-tight);
     text-wrap: balance;
 }
-.hero-title { font-weight: 700; }
