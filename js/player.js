@@ -43,15 +43,13 @@ Nafy.Player = {
                 return {
                     serverId: 'frembed',
                     title: Nafy.Config.SERVERS.frembed.name,
-                    reason: 'Le plus fluide pour les Animés avec doublage en français intégral.',
-                    badge: '⭐ Recommandé Anime VF'
+                    reason: 'Conseillé pour les animés en VF.'
                 };
             } else {
                 return {
                     serverId: 'multiembed',
                     title: Nafy.Config.SERVERS.multiembed.name,
-                    reason: 'Idéal pour les Animés en VOSTFR avec voix japonaises et sous-titres FR.',
-                    badge: '⭐ Recommandé Anime VOSTFR'
+                    reason: 'Conseillé pour les animés en VOSTFR.'
                 };
             }
         }
@@ -61,15 +59,13 @@ Nafy.Player = {
                 return {
                     serverId: 'frembed',
                     title: Nafy.Config.SERVERS.frembed.name,
-                    reason: 'Le meilleur pour les Séries en VF : pistes françaises natives et chargement sans latence.',
-                    badge: '⭐ Recommandé Séries VF'
+                    reason: 'Conseillé pour les séries en VF.'
                 };
             } else {
                 return {
                     serverId: 'vidlink',
                     title: Nafy.Config.SERVERS.vidlink.name,
-                    reason: 'Le meilleur pour les Séries en VOSTFR : qualité 1080p, enchaînement direct d\'épisodes et sous-titres FR.',
-                    badge: '⭐ Recommandé Séries 1080p'
+                    reason: 'Conseillé pour les séries en VOSTFR.'
                 };
             }
         }
@@ -79,15 +75,13 @@ Nafy.Player = {
             return {
                 serverId: 'frembed',
                 title: Nafy.Config.SERVERS.frembed.name,
-                reason: 'Recommandé pour les Films en VF : grande stabilité, audio doublé en français et flux HD.',
-                badge: '⭐ Recommandé Film VF'
+                reason: 'Conseillé pour les films en VF.'
             };
         } else {
             return {
                 serverId: 'vidlink',
                 title: Nafy.Config.SERVERS.vidlink.name,
-                reason: 'Recommandé pour les Films en VOSTFR : débit 1080p élevé et sous-titres français intégrés.',
-                badge: '⭐ Recommandé Film VOSTFR'
+                reason: 'Conseillé pour les films en VOSTFR.'
             };
         }
     },
@@ -107,7 +101,7 @@ Nafy.Player = {
 
         // Bascule automatiquement sur le meilleur serveur recommandé pour cette langue
         this.setServer(rec.serverId);
-        Nafy.UI.showToast(`Langue basculée sur : ${lang.toUpperCase()}`, 'fa-headphones');
+        Nafy.UI.showToast(`On passe en ${lang.toUpperCase()}.`, 'fa-headphones');
     },
 
     renderRecommendationBanner(rec) {
@@ -251,7 +245,7 @@ Nafy.Player = {
             document.getElementById('playerDetailRating').innerHTML = `<i class="fa-solid fa-star"></i> ${data.vote_average ? data.vote_average.toFixed(1) : '—'}`;
             document.getElementById('playerDetailRuntime').textContent = data.runtime ? `${Math.floor(data.runtime / 60)}h ${data.runtime % 60}m` : (data.number_of_seasons ? `${data.number_of_seasons} Saison(s)` : 'HD');
             document.getElementById('playerDetailRelease').textContent = year;
-            document.getElementById('playerDetailOverview').textContent = data.overview || 'Bon visionnage sur Nafy Stream !';
+            document.getElementById('playerDetailOverview').textContent = data.overview || 'Pas de résumé pour celui-là. La surprise sera totale.';
 
             // Genres
             const genresContainer = document.getElementById('playerDetailGenres');
@@ -473,7 +467,7 @@ Nafy.Player = {
         container.innerHTML = `
             <div class="player-loader">
                 <div class="spinner"></div>
-                <p>Connexion au ${srv.name} (${this.preferredAudio.toUpperCase()})...</p>
+                <p>${srv.name} en ${this.preferredAudio.toUpperCase()}…</p>
             </div>
         `;
 

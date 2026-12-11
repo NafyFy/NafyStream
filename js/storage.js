@@ -169,30 +169,8 @@ Nafy.Storage = {
 
     // ================= STATISTIQUES DE VISIONNAGE =================
     getStats() {
-        const history = this.getHistory();
-        const watchlist = this.getWatchlist();
-        let moviesCount = 0;
-        let episodesCount = 0;
-
-        history.forEach(item => {
-            if (item.media_type === 'tv') {
-                episodesCount += (item.episode || 1);
-            } else {
-                moviesCount += 1;
-            }
-        });
-
-        // Estimation du temps : 110 min par film, 45 min par épisode
-        const totalMinutes = (moviesCount * 110) + (episodesCount * 45);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-
-        return {
-            moviesCount,
-            episodesCount,
-            totalHoursFormatted: hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`,
-            watchlistCount: watchlist.length
-        };
+        // L'historique sait ce qui a été lancé, pas ce qui a été vu jusqu'au bout
+        return { moviesCount: this.getHistory().filter(item => item.media_type !== 'tv').length };
     },
 
     // ================= PARAMÈTRES & THÈMES =================

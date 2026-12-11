@@ -97,7 +97,7 @@ Nafy.Router = {
             return;
         } else if (route === 'series') {
             this.setSection('browse', 'series');
-            Nafy.App.loadCatalog('tv', 'Séries TV');
+            Nafy.App.loadCatalog('tv', 'Séries');
             return;
         } else if (route === 'trending') {
             this.setSection('browse', 'trending');

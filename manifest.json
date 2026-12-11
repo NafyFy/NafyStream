@@ -1,7 +1,7 @@
 {
-  "name": "Nafy Stream",
-  "short_name": "NafyStream",
-  "description": "Films & Séries en Streaming HD",
+  "name": "Nafy",
+  "short_name": "Nafy",
+  "description": "Films, séries et animés pour les copains et la famille",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#17121c",

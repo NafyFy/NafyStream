@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nafy Stream — Films & Séries en Streaming HD</title>
-    <meta name="description" content="Plateforme nouvelle génération pour explorer et regarder vos films et séries préférés en haute définition.">
+    <title>Nafy</title>
+    <meta name="description" content="Le petit coin films, séries et animés de Nafy, pour les copains et la famille.">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="favicon.png">
 
@@ -28,7 +28,7 @@
         <div class="nav-container">
             <div class="nav-left">
                 <a href="#home" class="brand-logo" onclick="Nafy.Router.navigate('home'); return false;">
-                    <span class="logo-text">NAFY<span class="logo-accent">STREAM</span></span>
+                    <span class="logo-text">Nafy</span>
                 </a>
                 
                 <nav class="main-nav">
@@ -48,7 +48,7 @@
             <div class="nav-right">
                 <div class="search-bar-wrapper">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" id="globalSearchInput" placeholder="Titres, acteurs, genres..." autocomplete="off">
+                    <input type="text" id="globalSearchInput" placeholder="Un titre, un acteur…" autocomplete="off">
                     <button id="clearSearchBtn" class="clear-search-btn" title="Effacer" aria-label="Effacer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
                 <button class="btn-icon" onclick="Nafy.UI.triggerRandomSurprise()" title="Titre au hasard" aria-label="Titre au hasard">
@@ -67,7 +67,7 @@
         <div id="mobileSearchDrawer" class="mobile-search-drawer">
             <div class="search-bar-wrapper">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="mobileSearchInput" placeholder="Titres, acteurs, genres..." autocomplete="off">
+                <input type="text" id="mobileSearchInput" placeholder="Un titre, un acteur…" autocomplete="off">
                 <button class="clear-search-btn" onclick="Nafy.App.toggleMobileSearch()"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </div>
@@ -129,7 +129,7 @@
             <div class="filter-bars-wrapper">
                 <div class="genre-pill-bar">
                     <div class="pill-scroller">
-                        <button class="filter-pill active" onclick="Nafy.Router.navigate('home')">Tous les genres</button>
+                        <button class="filter-pill active" onclick="Nafy.Router.navigate('home')">Tout</button>
                         <button class="filter-pill" onclick="Nafy.Router.navigate('genre/28/Action')">Action</button>
                         <button class="filter-pill" onclick="Nafy.Router.navigate('genre/12/Aventure')">Aventure</button>
                         <button class="filter-pill" onclick="Nafy.Router.navigate('genre/35/Comédie')">Comédie</button>
@@ -155,7 +155,7 @@
             <!-- Top 10 du jour (Style Netflix avec grands chiffres) -->
             <div class="media-row">
                 <div class="row-header">
-                    <h2 class="row-title">Top 10 aujourd'hui en France</h2>
+                    <h2 class="row-title">Le top 10 du jour</h2>
                 </div>
                 <div class="carousel-wrapper">
                     <button class="carousel-nav prev" onclick="Nafy.App.scrollCarousel('top10-carousel', -1)" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
@@ -168,8 +168,8 @@
             <div class="rows-container">
                 <div class="media-row">
                     <div class="row-header">
-                        <h2 class="row-title">Tendances de la semaine</h2>
-                        <button class="see-all-btn" onclick="Nafy.Router.navigate('trending')">Voir tout <i class="fa-solid fa-chevron-right"></i></button>
+                        <h2 class="row-title">Ce qui tourne cette semaine</h2>
+                        <button class="see-all-btn" onclick="Nafy.Router.navigate('trending')">Tout voir <i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                     <div class="carousel-wrapper">
                         <button class="carousel-nav prev" onclick="Nafy.App.scrollCarousel('trending-carousel', -1)"><i class="fa-solid fa-chevron-left"></i></button>
@@ -180,8 +180,8 @@
 
                 <div class="media-row">
                     <div class="row-header">
-                        <h2 class="row-title">Films populaires</h2>
-                        <button class="see-all-btn" onclick="Nafy.Router.navigate('movies')">Voir tout <i class="fa-solid fa-chevron-right"></i></button>
+                        <h2 class="row-title">Les films dont tout le monde parle</h2>
+                        <button class="see-all-btn" onclick="Nafy.Router.navigate('movies')">Tout voir <i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                     <div class="carousel-wrapper">
                         <button class="carousel-nav prev" onclick="Nafy.App.scrollCarousel('movies-carousel', -1)"><i class="fa-solid fa-chevron-left"></i></button>
@@ -193,7 +193,7 @@
                 <div class="media-row">
                     <div class="row-header">
                         <h2 class="row-title">Séries du moment</h2>
-                        <button class="see-all-btn" onclick="Nafy.Router.navigate('series')">Voir tout <i class="fa-solid fa-chevron-right"></i></button>
+                        <button class="see-all-btn" onclick="Nafy.Router.navigate('series')">Tout voir <i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                     <div class="carousel-wrapper">
                         <button class="carousel-nav prev" onclick="Nafy.App.scrollCarousel('series-carousel', -1)"><i class="fa-solid fa-chevron-left"></i></button>
@@ -204,7 +204,7 @@
 
                 <div class="media-row">
                     <div class="row-header">
-                        <h2 class="row-title">Les mieux notés</h2>
+                        <h2 class="row-title">Les valeurs sûres</h2>
                     </div>
                     <div class="carousel-wrapper">
                         <button class="carousel-nav prev" onclick="Nafy.App.scrollCarousel('toprated-carousel', -1)"><i class="fa-solid fa-chevron-left"></i></button>
@@ -220,7 +220,7 @@
             <div class="section-page-header">
                 <div>
                     <h1 id="browseTitle" class="section-title">Catalogue</h1>
-                    <p id="browseSubtitle" class="section-subtitle">Explorez les films et séries disponibles</p>
+                    <p id="browseSubtitle" class="section-subtitle">De quoi tenir plusieurs soirées.</p>
                 </div>
                 <div class="browse-controls">
                     <!-- Tri -->
@@ -233,7 +233,7 @@
                     <!-- Filtre Année -->
                     <select id="browseYearSelect" onchange="Nafy.App.onYearFilterChange(this.value)">
                         <option value="">Toutes les années</option>
-                        <option value="2026">2026 (Nouveautés)</option>
+                        <option value="2026">2026</option>
                         <option value="2025">2025</option>
                         <option value="2024">2024</option>
                         <option value="2023">2023</option>
@@ -246,8 +246,8 @@
                     <!-- Filtre Note minimale -->
                     <select id="browseRatingSelect" onchange="Nafy.App.onRatingFilterChange(this.value)">
                         <option value="">Toutes les notes</option>
-                        <option value="7">⭐ 7.0+ (Recommandé)</option>
-                        <option value="8">⭐ 8.0+ (Chefs-d'œuvre)</option>
+                        <option value="7">7 et plus</option>
+                        <option value="8">8 et plus</option>
                     </select>
                 </div>
             </div>
@@ -265,8 +265,8 @@
         <section id="sagas-section" class="view-section" style="display: none;">
             <div class="section-page-header">
                 <div>
-                    <h1 class="section-title">Grandes Sagas & Collections</h1>
-                    <p class="section-subtitle">Les intégrales mythiques du cinéma dans l'ordre chronologique de sortie</p>
+                    <h1 class="section-title">Les sagas</h1>
+                    <p class="section-subtitle">Pour les soirées qui durent plusieurs films.</p>
                 </div>
             </div>
 
@@ -286,14 +286,14 @@
                 </div>
                 <div class="sagas-search-wrapper">
                     <i class="fa-solid fa-magnifying-glass sagas-search-icon"></i>
-                    <input type="text" id="sagasSearchInput" class="sagas-search-input" placeholder="Filtrer une franchise..." oninput="Nafy.App.filterSagas()">
+                    <input type="text" id="sagasSearchInput" class="sagas-search-input" placeholder="Chercher une saga…" oninput="Nafy.App.filterSagas()">
                 </div>
             </div>
 
             <div id="sagasGrid" class="sagas-grid"></div>
             <div id="sagasEmptyMsg" class="empty-state" style="display:none; padding:40px 20px;">
                 <i class="fa-solid fa-film" style="font-size:2rem; color:var(--text-muted); margin-bottom:12px;"></i>
-                <p>Aucune franchise ne correspond à votre recherche.</p>
+                <p>Aucune saga à ce nom.</p>
             </div>
         </section>
 
@@ -307,13 +307,13 @@
                     </button>
                     <div class="collection-meta-tags">
                         <span id="collectionCountBadge" class="collection-badge">Intégrale</span>
-                        <span id="collectionYearsBadge" class="collection-badge-ghost">Chronologie officielle</span>
+                        <span id="collectionYearsBadge" class="collection-badge-ghost">Dans l'ordre de sortie</span>
                     </div>
                     <h1 id="collectionTitle" class="collection-hero-title">Nom de la Saga</h1>
                     <p id="collectionDesc" class="collection-hero-desc">Description de la saga...</p>
                     <div class="collection-hero-actions">
                         <button id="collectionStartBtn" class="btn btn-primary" style="display:none;">
-                            <i class="fa-solid fa-play"></i> Lancer le 1er volet
+                            <i class="fa-solid fa-play"></i> Commencer par le premier
                         </button>
                     </div>
                 </div>
@@ -321,8 +321,8 @@
 
             <div class="collection-body-container">
                 <div class="collection-timeline-header">
-                    <h2 class="timeline-title">Chronologie officielle des films</h2>
-                    <p class="timeline-subtitle">Dans l'ordre de sortie au cinéma</p>
+                    <h2 class="timeline-title">Les films de la saga</h2>
+                    <p class="timeline-subtitle">Dans l'ordre de sortie</p>
                 </div>
                 <div id="collectionGrid" class="media-grid"></div>
             </div>
@@ -351,7 +351,7 @@
             <div class="section-page-header">
                 <div>
                     <h1 class="section-title">Ma Liste</h1>
-                    <p class="section-subtitle">Vos films et séries enregistrés</p>
+                    <p class="section-subtitle">Ce que tu as mis de côté.</p>
                 </div>
                 <button class="btn btn-sm btn-ghost" onclick="Nafy.App.clearWatchlist()" id="clearWatchlistBtn">
                     <i class="fa-regular fa-trash-can"></i> Vider la liste
@@ -362,9 +362,9 @@
 
             <div id="emptyWatchlist" class="empty-state" style="display:none;">
                 <div class="empty-icon"><i class="fa-regular fa-bookmark"></i></div>
-                <h3>Votre liste est vide</h3>
-                <p>Enregistrez des films ou des séries pour les retrouver plus tard.</p>
-                <button class="btn btn-primary" onclick="Nafy.Router.navigate('home')">Explorer les nouveautés</button>
+                <h3>Ta liste est vide</h3>
+                <p>Appuie sur le marque-page d'un titre pour le garder ici.</p>
+                <button class="btn btn-primary" onclick="Nafy.Router.navigate('home')">Trouver un truc</button>
             </div>
         </section>
 
@@ -469,13 +469,13 @@
                     <div id="player-container" class="player-iframe-box">
                         <div class="player-loader">
                             <div class="spinner"></div>
-                            <p>Chargement du lecteur vidéo...</p>
+                            <p>On lance la vidéo…</p>
                         </div>
                     </div>
                 </div>
                 <div class="player-hint-bar">
                     <i class="fa-solid fa-circle-info"></i>
-                    <span><strong>Astuce lecture :</strong> Si une vidéo tarde à démarrer ou bloque, changez de serveur ci-dessus. Raccourcis clavier : <strong>F</strong> (plein écran), <strong>N</strong>/<strong>P</strong> (épisodes), <strong>S</strong> (serveur).</span>
+                    <span><strong>Ça ne démarre pas ?</strong> Change de serveur juste au-dessus, c'est souvent ça. Raccourcis : <strong>F</strong> (plein écran), <strong>N</strong>/<strong>P</strong> (épisodes), <strong>S</strong> (serveur).</span>
                 </div>
             </div>
 
@@ -634,7 +634,7 @@
         <div class="modal-dialog" style="max-width: 580px;">
             <button class="modal-close-btn" onclick="Nafy.UI.closeSettingsModal()"><i class="fa-solid fa-xmark"></i></button>
             <div style="padding: 24px 30px; border-bottom: 1px solid var(--border-subtle);">
-                <h2 style="font-size:1.35rem; font-weight:700;">Mon Profil & Paramètres</h2>
+                <h2 style="font-size:1.35rem; font-weight:700;">Réglages</h2>
             </div>
             <div style="padding: 24px 30px;">
                 <!-- Statistiques de visionnage -->
@@ -645,7 +645,7 @@
 
                 <!-- Thèmes -->
                 <div class="settings-group">
-                    <div class="settings-label">Couleur d'accentuation</div>
+                    <div class="settings-label">Thème</div>
                     <div class="theme-swatches">
                         <button class="theme-swatch" data-theme="violet" style="background:#a585ff;" onclick="Nafy.UI.setTheme('violet')" title="Violet" aria-label="Thème Violet" aria-pressed="false"></button>
                         <button class="theme-swatch" data-theme="monroi" style="background:#f2c94c;" onclick="Nafy.UI.setTheme('monroi')" title="Mon Roi" aria-label="Thème Mon Roi" aria-pressed="false"></button>
@@ -667,7 +667,7 @@
                 <!-- Sauvegarde & Restauration -->
                 <div class="settings-group">
                     <div class="settings-label">Sauvegarde des données</div>
-                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Exportez vos favoris et historique pour les transférer sur un autre appareil.</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Pour emporter ta liste et ton historique sur un autre appareil.</p>
                     <div style="display:flex; gap:10px;">
                         <button class="btn btn-secondary btn-sm" onclick="Nafy.Storage.exportData()"><i class="fa-solid fa-download"></i> Exporter en JSON</button>
                         <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
@@ -680,7 +680,7 @@
                 <!-- Réinitialisation -->
                 <div class="settings-group">
                     <div class="settings-label">Gestion des données</div>
-                    <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="if(confirm('Effacer tout votre historique de lecture ?')){ Nafy.Storage.clearHistory(); Nafy.App.renderResumeRow(); Nafy.UI.showToast('Historique effacé'); }">
+                    <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="if(confirm('Effacer tout ton historique de lecture ?')){ Nafy.Storage.clearHistory(); Nafy.App.renderResumeRow(); Nafy.UI.showToast('Historique effacé'); }">
                         <i class="fa-solid fa-clock-rotate-left"></i> Vider l'historique de lecture
                     </button>
                 </div>
@@ -699,10 +699,9 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <div class="brand-logo">
-                    <span class="logo-icon"><i class="fa-solid fa-play"></i></span>
-                    <span class="logo-text">NAFY<span class="logo-accent">STREAM</span></span>
+                    <span class="logo-text">Nafy</span>
                 </div>
-                <p class="footer-tagline">Votre plateforme de streaming pour explorer films, séries et sagas cinématographiques.</p>
+                <p class="footer-tagline">Pour les soirées canapé, entre amis et en famille.</p>
             </div>
             <div class="footer-links">
                 <h4>Navigation</h4>
@@ -716,9 +715,9 @@
             <div class="footer-legal">
                 <h4>À propos</h4>
                 <p class="footer-disclaimer">
-                    Nafy Stream est une interface de découverte et d'indexation qui n'héberge aucun contenu sur ses serveurs. Les métadonnées sont fournies par <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDb)</a>.
+                    Nafy n'héberge aucune vidéo : il les va chercher ailleurs. Les fiches viennent de <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDb)</a>.
                 </p>
-                <p class="copyright">&copy; 2026 Nafy Stream. Tous droits réservés.</p>
+                <p class="copyright">Fait maison par Nafy.</p>
             </div>
         </div>
     </footer>

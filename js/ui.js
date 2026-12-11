@@ -164,11 +164,11 @@ Nafy.UI = {
         if (isSaved) {
             btn.classList.add('saved');
             btn.querySelector('i').className = 'fa-solid fa-bookmark';
-            Nafy.UI.showToast(`"${item.title || item.name}" ajouté à Ma Liste !`, 'fa-circle-check');
+            Nafy.UI.showToast(`${item.title || item.name} est dans ta liste.`, 'fa-circle-check');
         } else {
             btn.classList.remove('saved');
             btn.querySelector('i').className = 'fa-regular fa-bookmark';
-            Nafy.UI.showToast(`"${item.title || item.name}" retiré de Ma Liste`, 'fa-trash-can');
+            Nafy.UI.showToast(`${item.title || item.name} est sorti de ta liste.`, 'fa-trash-can');
             if (Nafy.Router.currentRoute === 'watchlist') {
                 Nafy.App.renderWatchlist();
             }
@@ -211,13 +211,13 @@ Nafy.UI = {
 
     // ================= SURPRENEZ-MOI (SHUFFLE ALÉATOIRE) =================
     async triggerRandomSurprise() {
-        this.showToast("Sélection d'un titre aléatoire...", "fa-shuffle");
+        this.showToast("On tire au sort…", "fa-shuffle");
         const title = await Nafy.Api.getRandomTitle(Math.random() > 0.4 ? 'movie' : 'tv');
         if (title) {
-            this.showToast(`Titre sélectionné : ${title.title || title.name}`);
+            this.showToast(`Ce soir : ${title.title || title.name}.`);
             this.openInfoModal(title.id, title.media_type || 'movie');
         } else {
-            this.showToast("Impossible de piocher un titre pour le moment", "fa-circle-exclamation");
+            this.showToast("Le chapeau est vide pour l'instant. Réessaie.", "fa-circle-exclamation");
         }
     },
 
@@ -264,7 +264,7 @@ Nafy.UI = {
             document.getElementById('modalOverview').textContent = data.overview || "Aucun synopsis disponible en français pour ce titre.";
             document.getElementById('modalReleaseDate').textContent = data.release_date || data.first_air_date || 'Non communiquée';
             document.getElementById('modalVotes').textContent = `${rating} / 10 (${data.vote_count || 0} avis)`;
-            document.getElementById('modalStatus').textContent = data.status || 'Disponible';
+            document.getElementById('modalStatus').textContent = this.STATUS_FR[data.status] || data.status || '—';
 
             // Notation personnelle dans la modale
 
@@ -429,18 +429,16 @@ Nafy.UI = {
             <div class="stats-grid">
                 <div class="stat-card">
                     <span class="stat-num">${stats.moviesCount}</span>
-                    <span class="stat-title">Films visionnés</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-num">${stats.episodesCount}</span>
-                    <span class="stat-title">Épisodes vus</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-num">${stats.totalHoursFormatted}</span>
-                    <span class="stat-title">Temps estimé</span>
+                    <span class="stat-title">Films lancés</span>
                 </div>
             </div>
         `;
+    },
+
+    // Statuts TMDB (toujours en anglais)
+    STATUS_FR: {
+        'Released': 'Sorti', 'Ended': 'Terminée', 'Returning Series': 'En cours', 'Canceled': 'Annulée',
+        'In Production': 'En production', 'Post Production': 'En post-production', 'Planned': 'Prévu', 'Rumored': 'Annoncé', 'Pilot': 'Pilote'
     },
 
     THEMES: { violet: 'Violet', monroi: 'Mon Roi', bleu: 'Bleu nuit', sapin: 'Sapin', rose: 'Rose', brique: 'Brique' },

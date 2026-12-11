@@ -237,7 +237,7 @@ Nafy.App = {
         this.browseState.page = 1;
 
         document.getElementById('browseTitle').textContent = title;
-        document.getElementById('browseSubtitle').textContent = 'Explorez notre sélection haute définition';
+        document.getElementById('browseSubtitle').textContent = 'De quoi tenir plusieurs soirées.';
         document.getElementById('browseGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
 
         await this.fetchCatalog(true);
@@ -251,7 +251,7 @@ Nafy.App = {
         this.browseState.page = 1;
 
         document.getElementById('browseTitle').textContent = `Films — ${genreName}`;
-        document.getElementById('browseSubtitle').textContent = `Les films du genre ${genreName}`;
+        document.getElementById('browseSubtitle').textContent = `Tous les films ${/^[aeiouyhéè]/i.test(genreName) ? "d'" : 'de '}${genreName.toLowerCase()}, ou presque.`;
         document.getElementById('browseGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
 
         await this.fetchCatalog(true);
@@ -265,7 +265,7 @@ Nafy.App = {
         this.browseState.page = 1;
 
         document.getElementById('browseTitle').textContent = `Disponibles sur ${providerName}`;
-        document.getElementById('browseSubtitle').textContent = `Titres répertoriés sur la plateforme ${providerName}`;
+        document.getElementById('browseSubtitle').textContent = `Ce qu'on trouve aussi sur ${providerName}.`;
         document.getElementById('browseGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
 
         await this.fetchCatalog(true);
@@ -318,7 +318,7 @@ Nafy.App = {
                     loadMoreBtn.style.display = this.browseState.page < this.browseState.totalPages ? 'inline-flex' : 'none';
                 }
             } else if (reset) {
-                grid.innerHTML = '<p class="text-muted" style="grid-column: 1/-1; text-align: center; padding: 40px;">Aucun contenu trouvé avec ces critères de filtre.</p>';
+                grid.innerHTML = '<p class="text-muted" style="grid-column: 1/-1; text-align: center; padding: 40px;">Rien avec ces filtres. Essaie d’en enlever un.</p>';
                 if (loadMoreBtn) loadMoreBtn.style.display = 'none';
             }
         } catch (e) {
@@ -388,12 +388,12 @@ Nafy.App = {
             <div class="sagas-spotlight-card" style="background-image: url('${featured.backdrop}');">
                 <div class="sagas-spotlight-overlay"></div>
                 <div class="sagas-spotlight-content">
-                    <span class="sagas-spotlight-badge">Collection à la une</span>
+                    <span class="sagas-spotlight-badge">À la une</span>
                     <h2 class="sagas-spotlight-title">${featured.name}</h2>
-                    <p class="sagas-spotlight-desc">L'intégrale des 9 épisodes de la saga Skywalker dans l'ordre chronologique officiel.</p>
+                    <p class="sagas-spotlight-desc">Toute la saga, dans l'ordre de sortie.</p>
                     <div class="sagas-spotlight-actions">
                         <button class="btn btn-hero-primary" onclick="Nafy.Router.navigate('collection/${featured.id}')">
-                            <i class="fa-solid fa-play"></i> Découvrir l'intégrale
+                            <i class="fa-solid fa-play"></i> Voir la saga
                         </button>
                     </div>
                 </div>
@@ -448,7 +448,7 @@ Nafy.App = {
         try {
             const data = await Nafy.Api.getCollection(collectionId);
             titleEl.textContent = data.name;
-            descEl.textContent = data.overview || "Retrouvez tous les volets officiels de la franchise dans l'ordre chronologique de sortie en salles.";
+            descEl.textContent = data.overview || "Tous les films de la saga, dans l'ordre de sortie.";
             
             if (data.backdrop_path && bannerEl) {
                 bannerEl.style.backgroundImage = `url('${Nafy.Config.TMDB_BACKDROP_BASE}${data.backdrop_path}')`;
@@ -588,7 +588,7 @@ Nafy.App = {
         const grid = document.getElementById('searchResultsGrid');
 
 
-        countLabel.textContent = 'Recherche en cours...';
+        countLabel.textContent = 'On cherche…';
         grid.innerHTML = Array(8).fill('<div class="skeleton-card"></div>').join('');
 
         try {
@@ -597,7 +597,7 @@ Nafy.App = {
             this.searchState.results = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
             this.renderSearchResults();
         } catch (err) {
-            grid.innerHTML = '<p style="color: var(--primary); grid-column: 1/-1; text-align: center;">Erreur lors de la recherche.</p>';
+            grid.innerHTML = '<p style="color: var(--primary); grid-column: 1/-1; text-align: center;">La recherche n’a pas répondu. Réessaie dans un instant.</p>';
         }
     },
 
@@ -619,7 +619,7 @@ Nafy.App = {
             filtered = filtered.filter(item => item.media_type === this.searchState.filter);
         }
 
-        countLabel.textContent = `${filtered.length} résultat(s) disponible(s)`;
+        countLabel.textContent = `${filtered.length} résultat${filtered.length > 1 ? 's' : ''}`;
         grid.innerHTML = '';
 
         if (filtered.length > 0) {
@@ -631,8 +631,8 @@ Nafy.App = {
             grid.innerHTML = `
                 <div class="empty-state" style="grid-column: 1/-1;">
                     <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    <h3>Aucun résultat trouvé</h3>
-                    <p>Essayez avec un autre titre ou vérifiez l'orthographe.</p>
+                    <h3>Rien trouvé.</h3>
+                    <p>On a pourtant regardé derrière le canapé. Essaie un autre titre ou une autre orthographe.</p>
                 </div>
             `;
         }
@@ -660,10 +660,10 @@ Nafy.App = {
     },
 
     clearWatchlist() {
-        if (confirm("Voulez-vous vraiment effacer tous vos favoris ?")) {
+        if (confirm("Tu veux vraiment vider ta liste ?")) {
             Nafy.Storage.saveWatchlist([]);
             this.renderWatchlist();
-            Nafy.UI.showToast('Votre liste a été vidée', 'fa-trash-can');
+            Nafy.UI.showToast('Ta liste est vide maintenant.', 'fa-trash-can');
         }
     }
 };
